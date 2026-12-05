@@ -1,4 +1,4 @@
-Copie tudo abaixo e substitua todo o conteúdo do `index.html` no GitHub:
+Aqui está o arquivo completo já corrigido. Apague tudo do `index.html` no GitHub e cole isto:
 
 ```html
 <!doctype html>
@@ -10,7 +10,7 @@ Copie tudo abaixo e substitua todo o conteúdo do `index.html` no GitHub:
   <title>Central do Fala Aí!</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap');
-    :root{--ink:#10101d;--panel:#1b1b2b;--panel2:#25263a;--line:#3d3e59;--text:#f5f4ff;--muted:#b8b7ce;--hot:#ef3d47;--green:#2bd47e;--gold:#f4b72d}
+    :root{--ink:#10101d;--panel:#1b1b2b;--line:#3d3e59;--text:#f5f4ff;--muted:#b8b7ce;--hot:#ef3d47;--green:#2bd47e;--gold:#f4b72d}
     *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 88% 5%,#2d2448 0,transparent 25rem),var(--ink);color:var(--text);font:16px Manrope,Arial,sans-serif;min-height:100vh}
     .wrap{width:min(1120px,calc(100% - 32px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:24px 0}.logo{font-size:1.35rem;font-weight:800;letter-spacing:-.05em}.logo b{color:var(--hot)}.badge{font:500 .74rem 'DM Mono',monospace;color:#17131a;background:var(--green);padding:6px 10px;border-radius:999px}
     header{padding:44px 0 34px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--green);font:500 .78rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:end}.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:.95;letter-spacing:-.075em;margin:14px 0}.hero h1 em{font-style:normal;color:var(--hot)}.hero p{color:var(--muted);line-height:1.7;max-width:600px}.terminal{background:#0c0c14;border:1px solid #50516b;border-radius:16px;padding:18px;box-shadow:0 20px 50px #0006}.dots{display:flex;gap:6px;margin-bottom:20px}.dots i{width:9px;height:9px;border-radius:50%;background:#5d5d75}.dots i:first-child{background:var(--hot)}.dots i:nth-child(2){background:var(--gold)}.dots i:last-child{background:var(--green)}.terminal code{font:500 .95rem 'DM Mono',monospace;line-height:1.7;color:#e8e5ff}.terminal .green{color:var(--green)}.terminal .pink{color:#ff7180}
@@ -25,18 +25,21 @@ Copie tudo abaixo e substitua todo o conteúdo do `index.html` no GitHub:
 </head>
 <body>
   <div class="wrap top"><div class="logo"><b>Fala</b> Aí!</div><div class="badge">CENTRAL DA LIVE</div></div>
-
   <header><div class="wrap hero"><div><div class="eyebrow">COMANDOS PARA O CHAT</div><h1>Escolha, copie<br>e <em>mande no chat.</em></h1><p>A central rápida das vozes e emoções do Fala Aí!. Escolha uma voz, dê um tempero à frase e copie o comando pronto para usar na live.</p></div><div class="terminal"><div class="dots"><i></i><i></i><i></i></div><code><span class="green">chat@live:~$</span> !cowbas animado<br><span class="pink">hoje é dia de vitória</span><br><br>✓ comando copiado<br>✓ pronto para a zoeira</code></div></div></header>
 
   <main class="wrap">
-    <section class="steps"><div class="step"><small>01</small><b>Escolha a voz</b><span>Clique em uma voz que esteja disponível nesta live.</span></div><div class="step"><small>02</small><b>Escolha a emoção</b><span>Use normal, animado, triste, raivoso e outros estilos.</span></div><div class="step"><small>03</small><b>Copie e cole</b><span>O comando pronto vai direto para a sua área de transferência.</span></div></section>
-
-    <section class="grid">
-      <article class="card"><h2>🎙️ Vozes disponíveis</h2><p class="sub">Pesquise ou clique em uma. A lista pode mudar conforme a live.</p><input class="search" id="busca" placeholder="Buscar voz…" autocomplete="off"><div class="voice-list" id="vozes"></div></article>
-      <article class="card"><h2>🎭 Monte sua mensagem</h2><p class="sub">A emoção vem depois do nome da voz. Sem voz escolhida, usa a voz geral da live.</p><div class="modes" id="emocoes"></div><div class="note" id="status">Escolha uma voz ou use a emoção sozinha com a voz geral.</div><label for="frase">Sua frase</label><textarea class="message" id="frase">hoje é dia de vitória</textarea><div class="output" id="saida">!animado hoje é dia de vitória</div><button class="copy" id="copiar">Copiar comando</button></article>
+    <section class="steps">
+      <div class="step"><small>01</small><b>Escolha a voz</b><span>Clique em uma voz disponível.</span></div>
+      <div class="step"><small>02</small><b>Escolha a emoção</b><span>Use normal, animado, triste, raivoso e outros estilos.</span></div>
+      <div class="step"><small>03</small><b>Copie e cole</b><span>O comando pronto vai para a área de transferência.</span></div>
     </section>
 
-    <section class="help"><article class="card"><h2>Como funciona?</h2><ul><li><code>!cowbas animado sua frase</code> usa a voz Cowbas com emoção.</li><li><code>!animado sua frase</code> usa a voz geral da live com emoção.</li><li>Com <b>Ler todas as mensagens</b>, também vale <code>animado sua frase</code>.</li><li><code>!cowbas sua frase</code> usa uma voz sem emoção.</li></ul></article><article class="card"><h2>Importante</h2><p class="sub">O site apenas monta comandos para você copiar. Nenhuma chave Fish Audio ou ElevenLabs aparece aqui.</p><p class="sub">Se uma voz não sair, ela pode não estar cadastrada ou liberada naquela live.</p></article></section>
+    <section class="grid">
+      <article class="card"><h2>🎙️ Vozes disponíveis</h2><p class="sub">Pesquise ou clique em uma.</p><input class="search" id="busca" placeholder="Buscar voz…" autocomplete="off"><div class="voice-list" id="vozes"></div></article>
+      <article class="card"><h2>🎭 Monte sua mensagem</h2><p class="sub">A emoção vem depois da voz.</p><div class="modes" id="emocoes"></div><div class="note" id="status">Escolha uma voz ou use a emoção sozinha.</div><label for="frase">Sua frase</label><textarea class="message" id="frase">hoje é dia de vitória</textarea><div class="output" id="saida">!animado hoje é dia de vitória</div><button class="copy" id="copiar">Copiar comando</button></article>
+    </section>
+
+    <section class="help"><article class="card"><h2>Como funciona?</h2><ul><li><code>!cowbas animado sua frase</code> usa uma voz com emoção.</li><li><code>!animado sua frase</code> usa a voz geral da live.</li><li>Com <b>Ler todas as mensagens</b>, também vale <code>animado sua frase</code>.</li></ul></article><article class="card"><h2>Importante</h2><p class="sub">O site apenas monta comandos para você copiar.</p><p class="sub">Se uma voz não sair, ela pode não estar liberada naquela live.</p></article></section>
   </main>
 
   <footer class="footer"><div class="wrap">Fala Aí! — organização de vozes, comandos e live. Feito por Jogos Antigos Online · com ideias e colaboração de <a href="https://www.youtube.com/@cowbas" target="_blank" rel="noreferrer">Cowbas</a>.</div></footer>
@@ -50,40 +53,59 @@ Copie tudo abaixo e substitua todo o conteúdo do `index.html` no GitHub:
   </aside>
 
   <script>
-    const vozes=['cowbas','guina','chaves','porchat','roxxele','cdz','kid','zeca','bonner','cid moreira','silvio santos','jailson','raul gil','he man','dilma','lula','globo reporter','padrinhos magicos','grafica','guimaraes','mineiro','abcz','cadu-medium','fernando gil','alexa','xuxa','gay','amigo','tropa de elite narração','criança','sr madrugada','vegeta'];
+    const vozes=[
+      {nome:'Cowbas',comando:'cowbas'},{nome:'Guina',comando:'guina'},
+      {nome:'Chaves',comando:'chaves'},{nome:'Porchat',comando:'porchat'},
+      {nome:'Roxxele',comando:'roxele'},{nome:'CDZ',comando:'cdz'},
+      {nome:'Kid Belaga',comando:'kidbelaga'},{nome:'Zeca Urubu',comando:'zeca'},
+      {nome:'Bonner',comando:'boner'},{nome:'Cid Moreira',comando:'cidmoreira'},
+      {nome:'Silvio Santos',comando:'silvio'},{nome:'Jailson',comando:'jailson'},
+      {nome:'Raul Gil',comando:'raulgil'},{nome:'Raul Seixas',comando:'raul'},
+      {nome:'He-Man',comando:'heman'},{nome:'Dilma',comando:'dilma'},
+      {nome:'Lula',comando:'lula'},{nome:'Globo Reporter',comando:'globo'},
+      {nome:'Padrinhos Mágicos',comando:'padrinhos'},{nome:'Gráfica',comando:'grafica'},
+      {nome:'Guimarães',comando:'guimaraes'},{nome:'Mineiro',comando:'mineiro'},
+      {nome:'ABCZ',comando:'abcz'},{nome:'Cadu',comando:'cadu'},
+      {nome:'Fernando Gil',comando:'gil'},{nome:'Alexa',comando:'alexa'},
+      {nome:'Xuxa',comando:'xuxa'},{nome:'Gay',comando:'lgbt'},
+      {nome:'Amigo',comando:'allan'},{nome:'Tropa de Elite',comando:'elite'},
+      {nome:'Criança',comando:'criança'},{nome:'Sr. Madruga',comando:'madruga'},
+      {nome:'Vegeta',comando:'vegeta'},{nome:'Paulinho Logo',comando:'paulinho'},
+      {nome:'DG',comando:'dg'}
+    ];
+
     const emocoes=[['normal','Voz normal'],['animado','Feliz e com energia'],['agitado','Empolgado e acelerado'],['gritando','Comemoração ou susto'],['raivoso','Bronca de jogo'],['triste','Derrota e decepção'],['narrador','Lance épico'],['rindo','Ri durante a fala'],['sussurro','Segredo'],['misterio','Suspense'],['bebado','Fala cambaleante'],['alien','Voz estranha'],['npc','Robótico'],['troll','Deboche']];
-    let voz=''; let emocao='animado';
-    const $=s=>document.querySelector(s), lista=$('#vozes'), modes=$('#emocoes');
+
+    let voz=null, emocao='animado';
+    const $=s=>document.querySelector(s),lista=$('#vozes'),modes=$('#emocoes');
 
     function vozItem(v){
       const b=document.createElement('button');
-      b.className='voice'+(voz===v?' on':'');
-      b.innerHTML=`${v}<small>!${v.replaceAll(' ','')}</small>`;
+      b.className='voice'+(voz&&voz.comando===v.comando?' on':'');
+      b.innerHTML=`${v.nome}<small>!${v.comando}</small>`;
       b.onclick=()=>{voz=v;renderVozes();montar()};
       return b;
     }
     function renderVozes(){
-      const filtro=$('#busca').value.toLowerCase();
+      const filtro=$('#busca').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
       lista.innerHTML='';
-      vozes.filter(v=>v.includes(filtro)).forEach(v=>lista.append(vozItem(v)));
+      vozes.filter(v=>(v.nome+' '+v.comando).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(filtro)).forEach(v=>lista.append(vozItem(v)));
     }
     function renderEmocoes(){
       modes.innerHTML='';
       emocoes.forEach(([e,d])=>{
         const b=document.createElement('button');
         b.className='emotion'+(e===emocao?' on':'');
-        b.textContent=e; b.title=d;
+        b.textContent=e;b.title=d;
         b.onclick=()=>{emocao=e;renderEmocoes();montar()};
         modes.append(b);
       });
     }
     function montar(){
       const frase=$('#frase').value.trim()||'sua mensagem';
-      let cmd;
-      if(voz) cmd=`!${voz.replaceAll(' ','')} ${emocao==='normal'?'':emocao+' '}${frase}`;
-      else cmd=emocao==='normal'?frase:`!${emocao} ${frase}`;
+      const cmd=voz?`!${voz.comando} ${emocao==='normal'?'':emocao+' '}${frase}`:emocao==='normal'?frase:`!${emocao} ${frase}`;
       $('#saida').textContent=cmd.trim();
-      $('#status').textContent=voz?`Voz: ${voz} · Estilo: ${emocoes.find(e=>e[0]===emocao)[1]}`:`Voz geral da live · Estilo: ${emocoes.find(e=>e[0]===emocao)[1]}`;
+      $('#status').textContent=voz?`Voz: ${voz.nome} · Comando: !${voz.comando} · Estilo: ${emocoes.find(e=>e[0]===emocao)[1]}`:`Voz geral da live · Estilo: ${emocoes.find(e=>e[0]===emocao)[1]}`;
     }
 
     $('#busca').oninput=renderVozes;
@@ -91,43 +113,30 @@ Copie tudo abaixo e substitua todo o conteúdo do `index.html` no GitHub:
     $('#copiar').onclick=async()=>{
       try{
         await navigator.clipboard.writeText($('#saida').textContent);
-        const b=$('#copiar'); b.textContent='Copiado! Agora cole no chat'; b.classList.add('ok');
+        const b=$('#copiar');b.textContent='Copiado! Agora cole no chat';b.classList.add('ok');
         setTimeout(()=>{b.textContent='Copiar comando';b.classList.remove('ok')},1800);
-      }catch{prompt('Copie este comando:', $('#saida').textContent)}
+      }catch{prompt('Copie este comando:',$('#saida').textContent)}
     };
 
     const bot=$('#bot'),botLog=$('#botLog');
-    function falarBot(t,quem='ai'){
-      const d=document.createElement('div');
-      d.className='bot-msg '+quem;
-      d.textContent=t;
-      botLog.append(d);
-      botLog.scrollTop=botLog.scrollHeight;
-    }
+    function falarBot(t,quem='ai'){const d=document.createElement('div');d.className='bot-msg '+quem;d.textContent=t;botLog.append(d);botLog.scrollTop=botLog.scrollHeight}
     function resposta(pergunta){
       const p=pergunta.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-      if(/emoc|animad|triste|raivos|grit|sussurr/.test(p)) return 'Escolha uma emoção e escreva a frase. Com voz: !cowbas animado sua frase. Sem escolher voz: !animado sua frase. Simples, né?';
-      if(/geral|sem voz|nao quero.*voz|normal/.test(p)) return 'Para usar a voz geral da live, copie !animado sua frase. Se a live estiver lendo todas as mensagens, também pode mandar animado sua frase sem !.';
-      if(/nao saiu|nao funciona|erro|nao leu|nao fala/.test(p)) return 'Confere se você copiou o comando inteiro e se a voz aparece nesta lista. Se continuar sem sair, a voz pode não estar liberada na live. Não adianta brigar comigo, eu sou só o orientador.';
-      if(/copi|colar|manda|chat/.test(p)) return 'Escolha voz e emoção, escreva sua frase e aperte Copiar comando. Depois cole no chat da live. É literalmente copiar e colar, guerreiro.';
-      if(/mix|fila|esper/.test(p)) return 'O Fala Aí! manda as falas para a fila. Se houver meme, áudio ou voz tocando, a próxima espera sua vez em vez de atropelar tudo.';
-      if(/voz|lista|dispon/.test(p)) return 'Use a busca à esquerda para encontrar uma voz. Clique nela e o comando correto aparece pronto. Se não estiver na lista, ela não está disponível nessa Central.';
-      return 'Posso ajudar com voz, emoção, voz geral, copiar comando, fila e problemas de leitura. Tenta uma dessas palavras aí.';
+      if(/emoc|animad|triste|raivos|grit|sussurr/.test(p))return 'Escolha uma emoção e escreva a frase. Com voz: !cowbas animado sua frase. Sem escolher voz: !animado sua frase. Simples, né?';
+      if(/geral|sem voz|nao quero.*voz|normal/.test(p))return 'Para usar a voz geral, copie !animado sua frase. Com leitura de todas as mensagens, também pode mandar animado sua frase sem !.';
+      if(/nao saiu|nao funciona|erro|nao leu|nao fala/.test(p))return 'Confere se você copiou o comando inteiro e se a voz aparece na lista. Se continuar sem sair, ela pode não estar liberada na live.';
+      if(/copi|colar|manda|chat/.test(p))return 'Escolha voz e emoção, escreva sua frase, aperte Copiar comando e cole no chat. É literalmente copiar e colar, guerreiro.';
+      if(/mix|fila|esper/.test(p))return 'O Fala Aí! manda as falas para a fila. Meme, áudio e voz esperam sua vez em vez de atropelar tudo.';
+      if(/voz|lista|dispon/.test(p))return 'Use a busca à esquerda e clique na voz. A Central mostra o comando real do Mix It Up.';
+      return 'Posso ajudar com voz, emoção, voz geral, copiar comando, fila e problemas de leitura.';
     }
-    function perguntar(t){
-      const texto=t.trim();
-      if(!texto)return;
-      falarBot(texto,'user');
-      $('#botTexto').value='';
-      setTimeout(()=>falarBot(resposta(texto)),180);
-    }
-
+    function perguntar(t){const texto=t.trim();if(!texto)return;falarBot(texto,'user');$('#botTexto').value='';setTimeout(()=>falarBot(resposta(texto)),180)}
     $('#abrirBot').onclick=()=>bot.classList.toggle('show');
     $('#fecharBot').onclick=()=>bot.classList.remove('show');
     $('#botForm').onsubmit=e=>{e.preventDefault();perguntar($('#botTexto').value)};
     document.querySelectorAll('[data-pergunta]').forEach(b=>b.onclick=()=>perguntar(b.dataset.pergunta));
 
-    renderVozes(); renderEmocoes(); montar();
+    renderVozes();renderEmocoes();montar();
   </script>
 </body>
 </html>
