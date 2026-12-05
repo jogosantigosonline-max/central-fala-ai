@@ -1,3 +1,6 @@
+Copie tudo abaixo e substitua todo o conteúdo do `index.html` no GitHub:
+
+```html
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -12,29 +15,120 @@
     .wrap{width:min(1120px,calc(100% - 32px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:24px 0}.logo{font-size:1.35rem;font-weight:800;letter-spacing:-.05em}.logo b{color:var(--hot)}.badge{font:500 .74rem 'DM Mono',monospace;color:#17131a;background:var(--green);padding:6px 10px;border-radius:999px}
     header{padding:44px 0 34px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--green);font:500 .78rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:end}.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:.95;letter-spacing:-.075em;margin:14px 0}.hero h1 em{font-style:normal;color:var(--hot)}.hero p{color:var(--muted);line-height:1.7;max-width:600px}.terminal{background:#0c0c14;border:1px solid #50516b;border-radius:16px;padding:18px;box-shadow:0 20px 50px #0006}.dots{display:flex;gap:6px;margin-bottom:20px}.dots i{width:9px;height:9px;border-radius:50%;background:#5d5d75}.dots i:first-child{background:var(--hot)}.dots i:nth-child(2){background:var(--gold)}.dots i:last-child{background:var(--green)}.terminal code{font:500 .95rem 'DM Mono',monospace;line-height:1.7;color:#e8e5ff}.terminal .green{color:var(--green)}.terminal .pink{color:#ff7180}
     main{padding:38px 0 70px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px}.step{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:12px}.step small{font:500 .7rem 'DM Mono',monospace;color:var(--green)}.step b{display:block;margin:8px 0}.step span{font-size:.86rem;color:var(--muted);line-height:1.5}
-    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.card{background:linear-gradient(145deg,#202134,#171724);border:1px solid var(--line);border-radius:16px;padding:22px}.card h2{font-size:1.25rem;margin:0 0 6px;letter-spacing:-.04em}.sub{margin:0 0 18px;color:var(--muted);font-size:.9rem;line-height:1.5}.search{width:100%;padding:13px 14px;border:1px solid #51526d;background:#11111d;border-radius:10px;color:var(--text);font:inherit;outline:none}.search:focus{border-color:var(--green)}.voice-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:430px;overflow:auto;margin-top:12px;padding-right:3px}.voice{border:1px solid #41425b;background:#171724;padding:11px 12px;border-radius:9px;cursor:pointer;text-align:left;color:var(--text);font:inherit;transition:.15s}.voice:hover,.voice.on{border-color:var(--green);background:#193329}.voice small{display:block;color:var(--muted);font:500 .67rem 'DM Mono',monospace;margin-top:3px}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.card{background:linear-gradient(145deg,#202134,#171724);border:1px solid var(--line);border-radius:16px;padding:22px}.card h2{font-size:1.25rem;margin:0 0 6px;letter-spacing:-.04em}.sub{margin:0 0 18px;color:var(--muted);font-size:.9rem;line-height:1.5}.search{width:100%;padding:13px 14px;border:1px solid #51526d;background:#11111d;border-radius:10px;color:var(--text);font:inherit;outline:none}.search:focus{border-color:var(--green)}.voice-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:430px;overflow:auto;margin-top:12px;padding-right:3px}.voice{border:1px solid #41425b;background:#171724;padding:11px 12px;border-radius:9px;cursor:pointer;text-align:left;color:var(--text);font:inherit}.voice:hover,.voice.on{border-color:var(--green);background:#193329}.voice small{display:block;color:var(--muted);font:500 .67rem 'DM Mono',monospace;margin-top:3px}
     .modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.emotion{border:1px solid #4a4b64;background:#171724;color:#dfdef0;border-radius:999px;padding:8px 11px;cursor:pointer;font:600 .78rem Manrope}.emotion:hover,.emotion.on{background:var(--hot);border-color:var(--hot);color:white}.note{font-size:.78rem;color:var(--muted);line-height:1.55;background:#151520;border-left:3px solid var(--gold);padding:10px 12px;margin:16px 0}
     label{font-size:.78rem;font-weight:700;color:#d9d8ec;display:block;margin:14px 0 7px}.message{width:100%;padding:13px 14px;border:1px solid #51526d;background:#11111d;border-radius:10px;color:var(--text);font:inherit;outline:none;resize:vertical;min-height:72px}.output{margin:16px 0 10px;border:1px dashed #636580;background:#0e0e18;border-radius:10px;padding:15px;color:#c7ffdf;font:500 .9rem 'DM Mono',monospace;word-break:break-word}.copy{width:100%;border:0;background:var(--hot);color:white;border-radius:10px;padding:13px;font:800 .9rem Manrope;cursor:pointer}.copy:hover{filter:brightness(1.12)}.copy.ok{background:var(--green);color:#06180e}
-    .help{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.help .card li{color:var(--muted);line-height:1.65;margin-bottom:8px}.help code{font-family:'DM Mono',monospace;color:#baffe0;font-size:.8rem}.footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#8b8aa3;font-size:.78rem}.footer a{color:#dedcff;text-decoration:none}@media(max-width:760px){.hero,.grid,.help{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.voice-list{grid-template-columns:1fr}.top{padding-top:18px}.hero{gap:24px}}
+    .help{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.help .card li{color:var(--muted);line-height:1.65;margin-bottom:8px}.help code{font-family:'DM Mono',monospace;color:#baffe0;font-size:.8rem}.footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#8b8aa3;font-size:.78rem}.footer a{color:#dedcff;text-decoration:none}
+    .bot-open{position:fixed;right:22px;bottom:22px;border:0;border-radius:999px;background:var(--hot);color:white;padding:14px 18px;font:800 .9rem Manrope;box-shadow:0 12px 32px #0008;cursor:pointer;z-index:4}.bot{position:fixed;right:22px;bottom:82px;width:min(370px,calc(100% - 32px));background:#171724;border:1px solid #575872;border-radius:16px;box-shadow:0 24px 64px #000b;overflow:hidden;display:none;z-index:5}.bot.show{display:block}.bot-head{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;background:#25263a;border-bottom:1px solid #464761}.bot-head b{font-size:.95rem}.bot-head span{font-size:.72rem;color:var(--green);font-family:'DM Mono',monospace}.bot-close{border:0;background:transparent;color:#deddf1;font-size:1.25rem;cursor:pointer}.bot-log{height:255px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.bot-msg{max-width:90%;padding:10px 12px;border-radius:12px;font-size:.84rem;line-height:1.45}.bot-msg.ai{align-self:flex-start;background:#292a40;color:#eeedff}.bot-msg.user{align-self:flex-end;background:#214c37;color:#e6fff0}.bot-tips{display:flex;gap:7px;flex-wrap:wrap;padding:0 13px 11px}.bot-tips button{background:#222338;border:1px solid #4b4c68;color:#e5e4f3;border-radius:999px;padding:6px 9px;font:600 .7rem Manrope;cursor:pointer}.bot-form{display:flex;gap:8px;padding:12px;border-top:1px solid #404158}.bot-form input{min-width:0;flex:1;background:#0e0e18;border:1px solid #51526d;color:var(--text);border-radius:9px;padding:10px;font:inherit}.bot-form button{border:0;border-radius:9px;background:var(--green);color:#062013;font:800 .8rem Manrope;padding:0 12px;cursor:pointer}
+    @media(max-width:760px){.hero,.grid,.help{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.voice-list{grid-template-columns:1fr}.top{padding-top:18px}.hero{gap:24px}.bot-open{right:16px;bottom:16px}.bot{right:16px;bottom:76px}}
   </style>
 </head>
 <body>
   <div class="wrap top"><div class="logo"><b>Fala</b> Aí!</div><div class="badge">CENTRAL DA LIVE</div></div>
+
   <header><div class="wrap hero"><div><div class="eyebrow">COMANDOS PARA O CHAT</div><h1>Escolha, copie<br>e <em>mande no chat.</em></h1><p>A central rápida das vozes e emoções do Fala Aí!. Escolha uma voz, dê um tempero à frase e copie o comando pronto para usar na live.</p></div><div class="terminal"><div class="dots"><i></i><i></i><i></i></div><code><span class="green">chat@live:~$</span> !cowbas animado<br><span class="pink">hoje é dia de vitória</span><br><br>✓ comando copiado<br>✓ pronto para a zoeira</code></div></div></header>
-  <main class="wrap"><section class="steps"><div class="step"><small>01</small><b>Escolha a voz</b><span>Clique em uma voz que esteja disponível nesta live.</span></div><div class="step"><small>02</small><b>Escolha a emoção</b><span>Use normal, animado, triste, raivoso e outros estilos.</span></div><div class="step"><small>03</small><b>Copie e cole</b><span>O comando pronto vai direto para a sua área de transferência.</span></div></section>
-    <section class="grid"><article class="card"><h2>🎙️ Vozes disponíveis</h2><p class="sub">Pesquise ou clique em uma. A lista pode mudar conforme a live.</p><input class="search" id="busca" placeholder="Buscar voz…" autocomplete="off"><div class="voice-list" id="vozes"></div></article>
-      <article class="card"><h2>🎭 Monte sua mensagem</h2><p class="sub">A emoção vem depois do nome da voz. Sem voz escolhida, usa a voz geral da live.</p><div class="modes" id="emocoes"></div><div class="note" id="status">Escolha uma voz ou use a emoção sozinha com a voz geral.</div><label for="frase">Sua frase</label><textarea class="message" id="frase">hoje é dia de vitória</textarea><div class="output" id="saida">!animado hoje é dia de vitória</div><button class="copy" id="copiar">Copiar comando</button></article></section>
-    <section class="help"><article class="card"><h2>Como funciona?</h2><ul><li><code>!cowbas animado sua frase</code> usa a voz Cowbas com emoção.</li><li><code>!animado sua frase</code> usa a voz geral da live com emoção.</li><li>Com a opção <b>Ler todas as mensagens</b>, também vale <code>animado sua frase</code>.</li><li><code>!cowbas sua frase</code> usa uma voz sem emoção.</li></ul></article><article class="card"><h2>Importante</h2><p class="sub">Nenhuma chave Fish Audio, ElevenLabs ou dado pessoal aparece aqui. O site apenas monta comandos para você copiar.</p><p class="sub">Se uma voz não sair, ela pode não estar cadastrada ou liberada naquela live.</p></article></section>
-  </main><footer class="footer"><div class="wrap">Fala Aí! — organização de vozes, comandos e live. Feito por Jogos Antigos Online · com ideias e colaboração de <a href="https://www.youtube.com/@cowbas" target="_blank" rel="noreferrer">Cowbas</a>.</div></footer>
+
+  <main class="wrap">
+    <section class="steps"><div class="step"><small>01</small><b>Escolha a voz</b><span>Clique em uma voz que esteja disponível nesta live.</span></div><div class="step"><small>02</small><b>Escolha a emoção</b><span>Use normal, animado, triste, raivoso e outros estilos.</span></div><div class="step"><small>03</small><b>Copie e cole</b><span>O comando pronto vai direto para a sua área de transferência.</span></div></section>
+
+    <section class="grid">
+      <article class="card"><h2>🎙️ Vozes disponíveis</h2><p class="sub">Pesquise ou clique em uma. A lista pode mudar conforme a live.</p><input class="search" id="busca" placeholder="Buscar voz…" autocomplete="off"><div class="voice-list" id="vozes"></div></article>
+      <article class="card"><h2>🎭 Monte sua mensagem</h2><p class="sub">A emoção vem depois do nome da voz. Sem voz escolhida, usa a voz geral da live.</p><div class="modes" id="emocoes"></div><div class="note" id="status">Escolha uma voz ou use a emoção sozinha com a voz geral.</div><label for="frase">Sua frase</label><textarea class="message" id="frase">hoje é dia de vitória</textarea><div class="output" id="saida">!animado hoje é dia de vitória</div><button class="copy" id="copiar">Copiar comando</button></article>
+    </section>
+
+    <section class="help"><article class="card"><h2>Como funciona?</h2><ul><li><code>!cowbas animado sua frase</code> usa a voz Cowbas com emoção.</li><li><code>!animado sua frase</code> usa a voz geral da live com emoção.</li><li>Com <b>Ler todas as mensagens</b>, também vale <code>animado sua frase</code>.</li><li><code>!cowbas sua frase</code> usa uma voz sem emoção.</li></ul></article><article class="card"><h2>Importante</h2><p class="sub">O site apenas monta comandos para você copiar. Nenhuma chave Fish Audio ou ElevenLabs aparece aqui.</p><p class="sub">Se uma voz não sair, ela pode não estar cadastrada ou liberada naquela live.</p></article></section>
+  </main>
+
+  <footer class="footer"><div class="wrap">Fala Aí! — organização de vozes, comandos e live. Feito por Jogos Antigos Online · com ideias e colaboração de <a href="https://www.youtube.com/@cowbas" target="_blank" rel="noreferrer">Cowbas</a>.</div></footer>
+
+  <button class="bot-open" id="abrirBot">💬 Ajuda do bot</button>
+  <aside class="bot" id="bot">
+    <div class="bot-head"><div><b>Bot da Central</b><br><span>ONLINE · aprende comandos</span></div><button class="bot-close" id="fecharBot">×</button></div>
+    <div class="bot-log" id="botLog"><div class="bot-msg ai">Fala aí! Eu ensino a usar a Central sem enrolação. Pergunta sobre voz, emoção, comando geral ou quando algo não sai.</div></div>
+    <div class="bot-tips"><button data-pergunta="como uso uma emoção?">emoção</button><button data-pergunta="quero usar voz geral">voz geral</button><button data-pergunta="a voz não saiu">não saiu</button><button data-pergunta="como copiar?">copiar</button></div>
+    <form class="bot-form" id="botForm"><input id="botTexto" placeholder="Digite sua dúvida…" autocomplete="off"><button>Enviar</button></form>
+  </aside>
+
   <script>
     const vozes=['cowbas','guina','chaves','porchat','roxxele','cdz','kid','zeca','bonner','cid moreira','silvio santos','jailson','raul gil','he man','dilma','lula','globo reporter','padrinhos magicos','grafica','guimaraes','mineiro','abcz','cadu-medium','fernando gil','alexa','xuxa','gay','amigo','tropa de elite narração','criança','sr madrugada','vegeta'];
     const emocoes=[['normal','Voz normal'],['animado','Feliz e com energia'],['agitado','Empolgado e acelerado'],['gritando','Comemoração ou susto'],['raivoso','Bronca de jogo'],['triste','Derrota e decepção'],['narrador','Lance épico'],['rindo','Ri durante a fala'],['sussurro','Segredo'],['misterio','Suspense'],['bebado','Fala cambaleante'],['alien','Voz estranha'],['npc','Robótico'],['troll','Deboche']];
-    let voz='';let emocao='animado';const $=s=>document.querySelector(s);const lista=$('#vozes'),modes=$('#emocoes');
-    function vozItem(v){const b=document.createElement('button');b.className='voice'+(voz===v?' on':'');b.innerHTML=`${v}<small>!${v.replaceAll(' ','')}</small>`;b.onclick=()=>{voz=v;renderVozes();montar()};return b}
-    function renderVozes(){const filtro=$('#busca').value.toLowerCase();lista.innerHTML='';vozes.filter(v=>v.includes(filtro)).forEach(v=>lista.append(vozItem(v)))}
-    function renderEmocoes(){modes.innerHTML='';emocoes.forEach(([e,d])=>{const b=document.createElement('button');b.className='emotion'+(e===emocao?' on':'');b.textContent=e;b.title=d;b.onclick=()=>{emocao=e;renderEmocoes();montar()};modes.append(b)})}
-    function montar(){const frase=$('#frase').value.trim()||'sua mensagem';let cmd;if(voz){cmd=`!${voz.replaceAll(' ','')} ${emocao==='normal'?'':emocao+' '}${frase}`}else{cmd=emocao==='normal'?frase:`!${emocao} ${frase}`}$('#saida').textContent=cmd.trim();$('#status').textContent=voz?`Voz: ${voz} · Estilo: ${emocoes.find(e=>e[0]===emocao)[1]}`:`Voz geral da live · Estilo: ${emocoes.find(e=>e[0]===emocao)[1]}`}
-    $('#busca').oninput=renderVozes;$('#frase').oninput=montar;$('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('#saida').textContent);const b=$('#copiar');b.textContent='Copiado! Agora cole no chat';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar comando';b.classList.remove('ok')},1800)}catch{prompt('Copie este comando:', $('#saida').textContent)}};
-    renderVozes();renderEmocoes();montar();
+    let voz=''; let emocao='animado';
+    const $=s=>document.querySelector(s), lista=$('#vozes'), modes=$('#emocoes');
+
+    function vozItem(v){
+      const b=document.createElement('button');
+      b.className='voice'+(voz===v?' on':'');
+      b.innerHTML=`${v}<small>!${v.replaceAll(' ','')}</small>`;
+      b.onclick=()=>{voz=v;renderVozes();montar()};
+      return b;
+    }
+    function renderVozes(){
+      const filtro=$('#busca').value.toLowerCase();
+      lista.innerHTML='';
+      vozes.filter(v=>v.includes(filtro)).forEach(v=>lista.append(vozItem(v)));
+    }
+    function renderEmocoes(){
+      modes.innerHTML='';
+      emocoes.forEach(([e,d])=>{
+        const b=document.createElement('button');
+        b.className='emotion'+(e===emocao?' on':'');
+        b.textContent=e; b.title=d;
+        b.onclick=()=>{emocao=e;renderEmocoes();montar()};
+        modes.append(b);
+      });
+    }
+    function montar(){
+      const frase=$('#frase').value.trim()||'sua mensagem';
+      let cmd;
+      if(voz) cmd=`!${voz.replaceAll(' ','')} ${emocao==='normal'?'':emocao+' '}${frase}`;
+      else cmd=emocao==='normal'?frase:`!${emocao} ${frase}`;
+      $('#saida').textContent=cmd.trim();
+      $('#status').textContent=voz?`Voz: ${voz} · Estilo: ${emocoes.find(e=>e[0]===emocao)[1]}`:`Voz geral da live · Estilo: ${emocoes.find(e=>e[0]===emocao)[1]}`;
+    }
+
+    $('#busca').oninput=renderVozes;
+    $('#frase').oninput=montar;
+    $('#copiar').onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText($('#saida').textContent);
+        const b=$('#copiar'); b.textContent='Copiado! Agora cole no chat'; b.classList.add('ok');
+        setTimeout(()=>{b.textContent='Copiar comando';b.classList.remove('ok')},1800);
+      }catch{prompt('Copie este comando:', $('#saida').textContent)}
+    };
+
+    const bot=$('#bot'),botLog=$('#botLog');
+    function falarBot(t,quem='ai'){
+      const d=document.createElement('div');
+      d.className='bot-msg '+quem;
+      d.textContent=t;
+      botLog.append(d);
+      botLog.scrollTop=botLog.scrollHeight;
+    }
+    function resposta(pergunta){
+      const p=pergunta.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+      if(/emoc|animad|triste|raivos|grit|sussurr/.test(p)) return 'Escolha uma emoção e escreva a frase. Com voz: !cowbas animado sua frase. Sem escolher voz: !animado sua frase. Simples, né?';
+      if(/geral|sem voz|nao quero.*voz|normal/.test(p)) return 'Para usar a voz geral da live, copie !animado sua frase. Se a live estiver lendo todas as mensagens, também pode mandar animado sua frase sem !.';
+      if(/nao saiu|nao funciona|erro|nao leu|nao fala/.test(p)) return 'Confere se você copiou o comando inteiro e se a voz aparece nesta lista. Se continuar sem sair, a voz pode não estar liberada na live. Não adianta brigar comigo, eu sou só o orientador.';
+      if(/copi|colar|manda|chat/.test(p)) return 'Escolha voz e emoção, escreva sua frase e aperte Copiar comando. Depois cole no chat da live. É literalmente copiar e colar, guerreiro.';
+      if(/mix|fila|esper/.test(p)) return 'O Fala Aí! manda as falas para a fila. Se houver meme, áudio ou voz tocando, a próxima espera sua vez em vez de atropelar tudo.';
+      if(/voz|lista|dispon/.test(p)) return 'Use a busca à esquerda para encontrar uma voz. Clique nela e o comando correto aparece pronto. Se não estiver na lista, ela não está disponível nessa Central.';
+      return 'Posso ajudar com voz, emoção, voz geral, copiar comando, fila e problemas de leitura. Tenta uma dessas palavras aí.';
+    }
+    function perguntar(t){
+      const texto=t.trim();
+      if(!texto)return;
+      falarBot(texto,'user');
+      $('#botTexto').value='';
+      setTimeout(()=>falarBot(resposta(texto)),180);
+    }
+
+    $('#abrirBot').onclick=()=>bot.classList.toggle('show');
+    $('#fecharBot').onclick=()=>bot.classList.remove('show');
+    $('#botForm').onsubmit=e=>{e.preventDefault();perguntar($('#botTexto').value)};
+    document.querySelectorAll('[data-pergunta]').forEach(b=>b.onclick=()=>perguntar(b.dataset.pergunta));
+
+    renderVozes(); renderEmocoes(); montar();
   </script>
-</body></html>
+</body>
+</html>
+```
