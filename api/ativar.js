@@ -65,6 +65,11 @@ module.exports = async (req, res) => {
     return res.status(200).json({ chave: base64url(licenca) + "." + assinar(licenca) });
   } catch (erro) {
     console.error("Falha na ativação:", erro.message);
-    return res.status(503).json({ erro: "ativação indisponível" });
+    // A mensagem não contém segredo: ela serve para o app explicar ao criador
+    // se a variável protegida da Vercel ainda não foi aplicada ao deploy.
+    return res.status(503).json({
+      erro: "ativação indisponível",
+      detalhe: String(erro && erro.message ? erro.message : "erro desconhecido"),
+    });
   }
 };
