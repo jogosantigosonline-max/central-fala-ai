@@ -59,10 +59,13 @@ module.exports = async (req, res) => {
     }
 
     const title = normalizarTexto(recebido.title, MAX_TITLE);
-    const cover = normalizarTexto(recebido.cover, MAX_COVER);
+    let cover = normalizarTexto(recebido.cover, MAX_COVER);
     if (!title) return res.status(400).json({ erro: "informe o título" });
     if (cover && !/^data:image\/(png|jpe?g|webp);base64,/i.test(cover)) {
-      return res.status(400).json({ erro: "capa inválida" });
+      // Alguns leitores não fornecem a capa como imagem incorporada. Nesse
+      // caso, a música continua sendo atualizada normalmente e o site usa a
+      // imagem padrão da rádio.
+      cover = "";
     }
     await chamarPlanilha({ acao: "salvar_radio", title, cover });
     return res.status(200).json({ ok: true });
