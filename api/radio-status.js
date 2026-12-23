@@ -20,6 +20,9 @@ async function obterFaixaDoMixItUp() {
 
 module.exports = async (_req, res) => {
   res.setHeader("Cache-Control", "public, max-age=20, s-maxage=20");
+  // A faixa do Mix It Up é independente do Caster.fm: ela continua
+  // disponível mesmo enquanto a rádio estiver desligada.
+  const faixaMixItUp = await obterFaixaDoMixItUp().catch(() => ({}));
   try {
     const resposta = await fetch(STATUS_URL, { headers: { Accept: "application/json" } });
     if (!resposta.ok) throw new Error("status HTTP " + resposta.status);
@@ -28,7 +31,6 @@ module.exports = async (_req, res) => {
     const fonte = raiz && raiz.source && raiz.source[MOUNT];
     const listeners = Number(fonte && fonte.listeners);
     const titleCaster = fonte && (fonte["display-title"] || fonte.metadata?.x_icy_title);
-    const faixaMixItUp = await obterFaixaDoMixItUp().catch(() => ({}));
     return res.status(200).json({
       online: Boolean(fonte),
       listeners: Number.isFinite(listeners) ? listeners : 0,
@@ -37,6 +39,11 @@ module.exports = async (_req, res) => {
     });
   } catch (erro) {
     console.error("Falha ao consultar rádio:", erro.message);
-    return res.status(503).json({ online: false, listeners: 0, title: "Rádio da Live" });
+    return res.status(200).json({
+      online: false,
+      listeners: 0,
+      title: faixaMixItUp.title || "Rádio da Live",
+      cover: faixaMixItUp.cover || ""
+    });
   }
 };
