@@ -20,7 +20,11 @@
       <h1>Rádio da Live</h1>
       <p>Coloque para tocar, ajuste o volume do seu jeito e acompanhe a transmissão.</p>
       <div class="player" id="radioPlayer">
-        <div class="player-wait"><b>Player sendo conectado.</b><br>O player oficial da rádio aparece aqui.</div>
+        <div data-type="newStreamPlayer" data-publicToken="af1e4f7a-0c43-4cdb-a295-daa2fe12b08c" data-theme="dark" data-color="35DF87" data-channelId="a385ce56-7d5f-4ad4-b39e-47594da7d0ea" data-rendered="false" class="cstrEmbed">
+          <a href="https://www.caster.fm">Shoutcast Hosting</a>
+          <a href="https://www.caster.fm">Stream Hosting</a>
+          <a href="https://www.caster.fm">Radio Server Hosting</a>
+        </div>
       </div>
       <div class="stats">
         <span class="stat">👂 <strong id="ouvintes">--</strong> ouvindo agora</span>
@@ -31,6 +35,7 @@
     </section>
     <div class="footer">Fala Aí! · Rádio opcional da live</div>
   </main>
+  <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
   <script>
     async function atualizarRadio(){
       try{
