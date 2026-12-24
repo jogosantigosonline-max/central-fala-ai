@@ -1,58 +1,761 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Rádio da Live — ouça enquanto acompanha a transmissão.">
-  <title>Rádio da Live</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap');
-    :root{--bg:#0e0e16;--panel:#171723;--line:#3c3c58;--text:#f7f6ff;--muted:#b9b8ca;--green:#35df87;--violet:#995cff}
-    *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 0,#262046 0,transparent 34rem),var(--bg);color:var(--text);font:16px Manrope,Arial,sans-serif}.page{width:min(700px,calc(100% - 32px));padding:34px 0}.brand{text-align:center;font-weight:800;font-size:1.1rem;letter-spacing:-.05em;color:#deddec}.brand b{color:var(--green)}.card{margin-top:18px;background:linear-gradient(145deg,#202034,#161620);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 24px 70px #0009;text-align:center}.logo{width:min(245px,74vw);aspect-ratio:1;object-fit:cover;border-radius:21px;border:1px solid #64567d;box-shadow:0 16px 38px #0009}.live{display:inline-flex;align-items:center;gap:7px;margin:22px 0 9px;padding:6px 10px;border-radius:999px;border:1px solid #2aa962;background:#133b25;color:#b7ffd6;font:700 .7rem 'DM Mono',monospace}.live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}h1{font-size:clamp(1.9rem,7vw,2.65rem);letter-spacing:-.07em;margin:0}p{color:var(--muted);line-height:1.6;margin:9px auto 20px;max-width:460px}.now{display:grid;grid-template-columns:65px 1fr;gap:12px;align-items:center;margin:15px auto;text-align:left;max-width:470px}.now img{width:65px;height:65px;object-fit:cover;border-radius:12px;border:1px solid #58536f}.now small{font:500 .68rem 'DM Mono',monospace;letter-spacing:.07em;color:var(--green)}.now strong{display:block;margin-top:4px;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player{background:#0c0c14;border:1px solid #4b4b68;border-radius:14px;padding:0;min-height:130px;display:block;overflow:hidden;text-align:left}.player .cstrEmbed{display:block;width:100%;min-width:0}.player iframe{display:block;width:100%!important;max-width:100%!important;border:0!important}.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:13px}.stat{background:#191929;border:1px solid #41415d;border-radius:9px;padding:8px 10px;color:#c7c6d7;font:500 .76rem 'DM Mono',monospace}.stat strong{color:#fff;font-weight:500}.status{min-height:20px;margin:12px 0 0;color:#9291a7;font-size:.75rem}.tip{margin:25px 0 0;border-top:1px solid var(--line);padding-top:20px;color:#a8a7b9;font-size:.78rem;line-height:1.55}.tip b{color:#e7e6ef}.footer{text-align:center;color:#858498;font-size:.73rem;margin-top:18px}@media(max-width:480px){.page{padding:22px 0}.card{padding:23px 18px}.player{min-height:150px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Playlist da Live — Lasinfo & Lazer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#150a28; --bg2:#1f1040;
+    --pink:#ff3fa4; --cyan:#26e8ff; --purple:#a26bff;
+    --text:#f3edff; --muted:#b8a9dd; --line:rgba(243,237,255,0.12);
+    --card:#1c0f38;
+    --ml-yellow:#ffe600;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(600px 300px at 15% -10%, rgba(255,63,164,0.25), transparent 60%),
+      radial-gradient(600px 300px at 100% 0%, rgba(38,232,255,0.18), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Manrope',sans-serif;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:36px 20px 60px;}
+
+  .grid-line{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:44px 44px;
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0.5), transparent 70%);
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,0.5), transparent 70%);
+  }
+  .content{position:relative; z-index:1;}
+
+  header{text-align:left; margin-bottom:20px;}
+  .eyebrow{font-family:'Space Mono',monospace; font-size:12px; color:var(--cyan); margin-bottom:10px;}
+  h1{
+    font-family:'Audiowide',sans-serif; font-weight:400;
+    font-size:clamp(24px,5vw,34px); line-height:1.2; margin:0 0 10px;
+    color:var(--text);
+    text-shadow:0 0 18px rgba(255,63,164,0.45);
+  }
+  .lede{color:var(--muted); font-size:14.5px; max-width:56ch; margin:0;}
+  .lede b{color:var(--text);}
+
+  /* Caixa superior: Música + "Las Indica" */
+  .top-widgets {
+    display: grid; grid-template-columns: 1fr; gap: 16px; margin: 24px 0;
+  }
+  @media(min-width: 580px){
+    .top-widgets { grid-template-columns: 1fr 1fr; }
+  }
+
+  .widget-box {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .widget-title { font-family:'Space Mono',monospace; font-size:12px; color:var(--cyan); margin-bottom:8px; font-weight:700; }
+  audio { width: 100%; border-radius: 8px; outline: none; margin-top: 6px; height: 36px; }
+
+  /* Bloco Las Indica (Mercado Livre) */
+  .ad-box {
+    background: linear-gradient(135deg, #1c0f38, #2a154f);
+    border: 1px solid var(--ml-yellow);
+    position: relative; overflow: hidden;
+  }
+  .ad-tag {
+    background: var(--ml-yellow); color: #111; font-size: 10px;
+    font-weight: 800; padding: 2px 6px; border-radius: 4px;
+    display: inline-block; margin-bottom: 6px; text-transform: uppercase; width: fit-content;
+  }
+  .ad-name { font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 8px; line-height: 1.3; }
+  .ad-btn {
+    display: inline-block; background: var(--ml-yellow); color: #111;
+    padding: 8px 14px; border-radius: 8px; font-weight: 800;
+    font-size: 12px; text-decoration: none; text-align: center; transition: all 0.2s ease;
+  }
+  .ad-btn:hover { background: #ffd000; transform: translateY(-1px); }
+
+  .search-box{
+    margin:20px 0 10px; position:sticky; top:12px; z-index:5;
+  }
+  .search-box input{
+    width:100%; padding:16px 18px; border-radius:12px;
+    border:1px solid var(--line); background:var(--card); color:var(--text);
+    font-size:16px; font-family:'Manrope',sans-serif;
+    box-shadow:0 10px 30px -12px rgba(0,0,0,0.6);
+  }
+  .search-box input::placeholder{color:var(--muted);}
+  .search-box input:focus{outline:2px solid var(--pink); outline-offset:2px;}
+  .search-hint{
+    font-family:'Space Mono',monospace; font-size:11px; color:var(--muted);
+    margin:6px 2px 0;
+  }
+
+  /* Filtro por Letras do Alfabeto */
+  .alphabet-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 10px;
+    border-radius: 12px;
+  }
+  .alpha-btn {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .alpha-btn:hover {
+    background: var(--purple);
+    color: var(--text);
+    border-color: var(--purple);
+  }
+  .alpha-btn.active {
+    background: var(--pink);
+    color: var(--bg);
+    border-color: var(--pink);
+  }
+
+  .count{font-family:'Space Mono',monospace; font-size:12px; color:var(--muted); margin:14px 2px 16px;}
+
+  .list{display:flex; flex-direction:column; gap:10px;}
+  .row{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:14px 16px;
+  }
+  .row .info{min-width:0; margin-bottom:12px;}
+  .row .artist{font-family:'Space Mono',monospace; font-size:11.5px; color:var(--cyan); margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .row .song{font-weight:700; font-size:15px; color:var(--text); overflow-wrap:anywhere; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;}
+  .row .song mark{
+    background:rgba(255,63,164,0.35); color:inherit; border-radius:3px; padding:0 1px;
+  }
+  .new-badge {
+    background: var(--pink); color: #fff; font-size: 10px;
+    font-family: 'Space Mono', monospace; font-weight: 700;
+    padding: 2px 6px; border-radius: 4px; text-transform: uppercase;
+  }
+  .cmd-row{
+    display:flex; align-items:center; gap:10px;
+    background:var(--bg2); border:1px solid var(--line); border-radius:9px;
+    padding:8px 8px 8px 14px;
+  }
+  .cmd-text{
+    flex:1; min-width:0; font-family:'Space Mono',monospace; font-size:13px;
+    color:var(--text); white-space:nowrap; overflow-x:auto; scrollbar-width:none;
+  }
+  .cmd-text::-webkit-scrollbar{display:none;}
+  .copy-btn{
+    flex-shrink:0; display:flex; align-items:center; gap:8px;
+    background:linear-gradient(135deg, var(--pink), var(--purple));
+    color:#150a28; border:none; padding:10px 14px; border-radius:7px;
+    font-family:'Space Mono',monospace; font-size:12.5px; font-weight:700;
+    cursor:pointer; white-space:nowrap;
+  }
+  .copy-btn:active{transform:scale(0.97);}
+  .copy-btn.copied{background:linear-gradient(135deg, var(--cyan), #7dfcd0); }
+
+  .empty{color:var(--muted); text-align:center; padding:40px 0; font-size:14px;}
+  .empty small{display:block; margin-top:6px; color:var(--muted); opacity:0.8;}
+
+  .row-footer{margin-top:40px; color:var(--muted); font-size:12.5px; text-align:center; border-top:1px solid var(--line); padding-top:18px;}
+
+  :focus-visible{outline:2px solid var(--pink); outline-offset:2px;}
+  .ad-name { min-height: 3.9em; overflow-wrap: anywhere; }
+  .ad-controls { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:12px; }
+  .ad-controls button { border:1px solid var(--line); border-radius:6px; background:var(--bg2); color:var(--text); padding:6px 10px; cursor:pointer; min-height:32px; }
+  #ad-count { color:var(--muted); font-family:'Space Mono',monospace; font-size:11px; }
+  .widget-box { min-width:0; }
+
+  /* --- melhorias --- */
+  .search-box{position:sticky; top:12px; z-index:5;}
+  .search-wrap{position:relative;}
+  .search-wrap input{padding-right:48px;}
+  .clear-btn{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:36px; height:36px;
+    border:none; border-radius:8px; background:var(--bg2); color:var(--muted); font-size:18px; cursor:pointer; display:none;}
+  .clear-btn.show{display:block;}
+  .clear-btn:hover{color:var(--text); background:var(--purple);}
+  .alpha-btn.new-btn{color:var(--pink); border-color:rgba(255,63,164,0.35);}
+  .alpha-btn.new-btn.active{color:var(--bg);}
+  .alpha-btn:disabled{opacity:.3; cursor:default; background:transparent;}
+  .alpha-btn:disabled:hover{background:transparent; color:var(--muted); border-color:var(--line);}
+  .alpha-btn .n{font-size:10px; opacity:.85; margin-left:4px;}
+  .filter-note{font-family:'Space Mono',monospace; font-size:11px; color:var(--cyan); margin:-6px 2px 10px; min-height:14px;}
+  .row .artist mark{background:rgba(38,232,255,0.25); color:inherit; border-radius:3px; padding:0 1px;}
+  @media (max-width:420px){ .alpha-btn{padding:6px 8px;} }
+  .radio-preview{margin:22px 0 28px;padding:25px;border:1px solid #685394;border-radius:20px;background:linear-gradient(130deg,#201539,#111b27);box-shadow:0 18px 50px #0005}
+  .radio-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.radio-head h2{margin:5px 0;color:#fff;font-size:25px}.radio-live{color:#64e4a5;font-weight:700;font-size:12px}.radio-song{display:flex;align-items:center;gap:16px;margin:22px 0;padding:17px;background:#0e1020;border-radius:14px}.radio-icon{width:54px;height:54px;display:grid;place-items:center;background:#282044;border-radius:12px;font-size:25px}.radio-song small{display:block;color:#83e3bf;font-size:11px;letter-spacing:.1em}.radio-song strong{display:block;margin-top:5px;font-size:17px}.radio-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.demo-play{border:0;border-radius:10px;background:#52e29d;color:#10251c;font-weight:800;padding:12px 22px}.demo-volume{flex:1;min-width:120px;accent-color:#52e29d}.demo-note{font-size:12px;color:#b8abc9;margin:12px 0 0}.preview-banner{background:#332a11;color:#ffe7a3;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:20px}
+</style>
 </head>
 <body>
-  <main class="page">
-    <div class="brand"><b>Fala</b> Aí! · Rádio da Live</div>
-    <section class="card">
-      <img class="logo" src="radio-da-live-logo.png" alt="Logo Rádio da Live">
-      <div class="live"><i></i> AO VIVO</div>
-      <h1>Rádio da Live</h1>
-      <p>Coloque para tocar, ajuste o volume do seu jeito e acompanhe a transmissão.</p>
-      <div class="now"><img id="capaFaixa" src="radio-da-live-logo.png" alt="Capa da faixa atual"><div><small>TOCANDO AGORA</small><strong id="faixaGrande">Rádio da Live</strong></div></div>
-      <div class="player" id="radioPlayer">
-        <div data-type="newStreamPlayer" data-publicToken="af1e4f7a-0c43-4cdb-a295-daa2fe12b08c" data-theme="dark" data-color="35DF87" data-channelId="a385ce56-7d5f-4ad4-b39e-47594da7d0ea" data-rendered="false" class="cstrEmbed">
-          <a href="https://www.caster.fm">Shoutcast Hosting</a>
-          <a href="https://www.caster.fm">Stream Hosting</a>
-          <a href="https://www.caster.fm">Radio Server Hosting</a>
-        </div>
+
+<div class="grid-line"></div>
+
+<div class="wrap content">
+  <header>
+    <div class="eyebrow">RÁDIO DA LIVE</div>
+    <h1>Ouça junto. Peça sua música.</h1>
+    <p class="lede">Acompanhe a rádio enquanto assiste à live e escolha o que quer ouvir a seguir.</p>
+  </header>
+
+  <section class="radio-preview" aria-label="Prévia da rádio">
+    <div class="radio-head"><div><span class="eyebrow">SINTONIZADO NA LIVE</span><h2>Rádio da Live</h2></div><span class="radio-live" id="radio-situacao">● Verificando rádio</span></div>
+    <div class="radio-song"><div class="radio-icon" aria-hidden="true">📻</div><div><small>TOCANDO AGORA</small><strong id="radio-faixa">Consultando a rádio…</strong><span id="radio-pedido" hidden></span></div></div>
+    <div class="radio-controls"><a class="demo-play" href="https://radio-da-live.ismyradio.com/" target="_blank" rel="noopener">▶ Abrir rádio</a><span id="radio-ouvintes">Ouvintes: consultando…</span></div>
+    <p class="demo-note">🎧 <strong>Continue assistindo à live!</strong> Abra a rádio, dê play e volte para a aba da transmissão. Deixe a aba da rádio aberta para continuar ouvindo.</p>
+    <p class="demo-note">A rádio abre em outra aba.</p>
+  </section>
+  <h2>Escolha a próxima música</h2>
+  <p class="lede">Pesquise, copie o comando e cole no chat da live.</p>
+
+  <!-- Som Ambiente + carrossel Las Indica -->
+  <div class="top-widgets">
+    <div class="widget-box">
+      <div class="widget-title">🎧 SOM AMBIENTE</div>
+      <p>Seu catálogo de músicas está logo abaixo.</p>
+    </div>
+
+    <div class="widget-box ad-box" id="ad-carousel" role="region" aria-roledescription="carrossel" aria-label="Las Indica: produtos do Mercado Livre">
+      <span class="ad-tag">Las Indica 🛒</span>
+      <div class="ad-name" id="ad-name">Kit 2 Controles Sem Fio para PS2 — Crowley</div>
+      <a id="ad-link" href="https://meli.la/1UWTxKh" target="_blank" rel="sponsored noopener" class="ad-btn">Ver Oferta no Mercado Livre 🔗</a>
+      <div class="ad-controls">
+        <button type="button" id="ad-prev" aria-label="Produto anterior">‹</button>
+        <span id="ad-count">1 / 7</span>
+        <button type="button" id="ad-next" aria-label="Próximo produto">›</button>
+        <button type="button" id="ad-pause" aria-pressed="false">Pausar</button>
       </div>
-      <div class="stats">
-        <span class="stat">👂 <strong id="ouvintes">--</strong> ouvindo agora</span>
-        <span class="stat">🎵 <strong id="faixa">Rádio da Live</strong></span>
-      </div>
-      <div class="status" id="radioStatus">Consultando status da rádio…</div>
-      <div class="tip"><b>Como ouvir:</b> aperte Play no player acima. A música toca somente nesta página; o volume é seu.</div>
-    </section>
-    <div class="footer">Fala Aí! · Rádio opcional da live</div>
-  </main>
-  <script src="https://cdn.cloud.caster.fm/widgets/embed.js"></script>
-  <script>
-    async function atualizarRadio(){
-      try{
-        const r=await fetch('/api/radio-status',{cache:'no-store'}),d=await r.json();
-        if(!r.ok)throw new Error();
-        document.querySelector('#ouvintes').textContent=Number.isFinite(d.listeners)?d.listeners:'--';
-        const faixa=d.title||'Rádio da Live';
-        document.querySelector('#faixa').textContent=faixa;
-        document.querySelector('#faixaGrande').textContent=faixa;
-        if(d.cover)document.querySelector('#capaFaixa').src=d.cover;
-        document.querySelector('#radioStatus').textContent=d.online?'Rádio no ar · atualização automática':'Rádio fora do ar no momento';
-      }catch{
-        document.querySelector('#radioStatus').textContent='Contador disponível quando a rádio estiver no ar.';
-      }
+    </div>
+  </div>
+
+  <div class="search-box">
+    <div class="search-wrap">
+      <label for="search" class="visually-hidden" style="position:absolute;left:-9999px">Buscar música ou artista</label>
+      <input id="search" type="search" placeholder="Buscar música ou artista..." autocomplete="off" enterkeyhint="search">
+      <button type="button" class="clear-btn" id="clear" aria-label="Limpar busca">×</button>
+    </div>
+    <div class="search-hint">dica: pode digitar sem acento e em qualquer ordem · a busca procura em todas as músicas</div>
+  </div>
+
+  <!-- Filtros: Novidades, Todas e letra do artista -->
+  <div class="alphabet-bar" id="alphabetBar" role="group" aria-label="Filtrar músicas">
+    <button type="button" class="alpha-btn new-btn" data-letter="NEW" aria-pressed="false">🔥 Novidades</button>
+    <button type="button" class="alpha-btn active" data-letter="ALL" aria-pressed="true">Todas</button>
+  </div>
+  <div class="filter-note" id="filterNote" aria-live="polite"></div>
+
+  <div class="count" id="count"></div>
+
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty" style="display:none;">
+    Nenhuma música encontrada.
+    <small>Tente digitar só uma parte do nome, sem acento.</small>
+  </div>
+
+  <footer class="row-footer" id="footer-count">músicas · toque em copiar e cole no chat</footer>
+</div>
+
+<script>
+async function atualizarRadioPreview(){
+  try {
+    const endpoint=location.protocol === 'file:' ? 'https://central-fala-ai.vercel.app/api/radio-status' : '/api/radio-status';
+    const r=await fetch(endpoint,{cache:'no-store'});
+    if(!r.ok) throw new Error('indisponível');
+    const d=await r.json();
+    document.getElementById('radio-situacao').textContent=d.online ? '● AO VIVO' : '● Rádio indisponível';
+    document.getElementById('radio-faixa').textContent=d.title || 'Rádio da Live';
+    const pedido=document.getElementById('radio-pedido');
+    const nome=typeof d.requester === 'string' ? d.requester.trim().slice(0,80) : '';
+    pedido.hidden=!nome;
+    pedido.textContent=nome ? `Pedido por: ${nome}` : '';
+    document.getElementById('radio-ouvintes').textContent=Number.isFinite(Number(d.listeners)) ? `${Number(d.listeners)} ouvindo agora` : 'Ouvintes indisponíveis';
+  } catch (_) {
+    document.getElementById('radio-faixa').textContent='Abra a rádio para ver o que está tocando';
+    document.getElementById('radio-situacao').textContent='● Status indisponível';
+    document.getElementById('radio-ouvintes').textContent='Ouvintes indisponíveis nesta prévia';
+    document.getElementById('radio-pedido').hidden=true;
+  }
+}
+atualizarRadioPreview(); setInterval(atualizarRadioPreview,30000);
+const ADS = [
+  { "nome": "Kit 2 Controles Sem Fio para PS2 — Crowley", "url": "https://meli.la/1UWTxKh" },
+  { "nome": "Controle Compatível com PS3 Premium + Cabo — Preto", "url": "https://meli.la/11jCoZu" },
+  { "nome": "Kit 2 Controles Bluetooth para PS4 — Crowley", "url": "https://meli.la/2YZu84P" },
+  { "nome": "Controle Compatível com Xbox One e PC com Fio USB — Sngames", "url": "https://meli.la/1NMLJz5" },
+  { "nome": "Suporte de Cartuchos Retrô 16 Bits — 6 Slots, Cinza", "url": "https://meli.la/2SaaBwg" },
+  { "nome": "Miniatura Mega Drive 3 Escala 1:5 — Retrô Sega", "url": "https://meli.la/2Bxi9NE" },
+  { "nome": "Console Antigo de Videogame SFC LB — Cinza", "url": "https://meli.la/1H5peLy" }
+];
+const AD_INTERVAL_MS = 5000;
+(() => {
+  const box = document.getElementById('ad-carousel');
+  const name = document.getElementById('ad-name');
+  const link = document.getElementById('ad-link');
+  const count = document.getElementById('ad-count');
+  const pause = document.getElementById('ad-pause');
+  let index = 0, timer, paused = false, hovering = false, focused = false;
+  function show(offset) {
+    index = (index + offset + ADS.length) % ADS.length;
+    name.textContent = ADS[index].nome;
+    link.href = ADS[index].url;
+    link.setAttribute('aria-label', 'Ver oferta: ' + ADS[index].nome);
+    count.textContent = (index + 1) + ' / ' + ADS.length;
+  }
+  function schedule() {
+    clearInterval(timer);
+    if (!paused && !hovering && !focused && !document.hidden) {
+      timer = setInterval(() => show(1), AD_INTERVAL_MS);
     }
-    atualizarRadio();setInterval(atualizarRadio,30000);
-  </script>
+  }
+  document.getElementById('ad-prev').addEventListener('click', () => { show(-1); schedule(); });
+  document.getElementById('ad-next').addEventListener('click', () => { show(1); schedule(); });
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    pause.textContent = paused ? 'Retomar' : 'Pausar';
+    pause.setAttribute('aria-pressed', String(paused));
+    schedule();
+  });
+  box.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+  box.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+  box.addEventListener('focusin', () => { focused = true; schedule(); });
+  box.addEventListener('focusout', (event) => {
+    focused = box.contains(event.relatedTarget);
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  show(0);
+  schedule();
+})();
+
+const SONGS = [
+  {"artista": "a-ha", "musica": "Cry Wolf 2016 Remaster", "comando": "!play Cry Wolf"},
+  {"artista": "a-ha", "musica": "Hunting High and Low", "comando": "!play Hunting High and Low"},
+  {"artista": "a-ha", "musica": "Scoundrel Days", "comando": "!play Scoundrel Days"},
+  {"artista": "a-ha", "musica": "The Blood That Moves the Body 2015 Remaster", "comando": "!play The Blood That"},
+  {"artista": "a-ha", "musica": "You Are the One", "comando": "!play You Are the One"},
+  {"artista": "Aerosmith", "musica": "I Don't Want To Miss A Thing", "comando": "!play I Don't Want To Miss"},
+  {"artista": "Air Supply", "musica": "I Can Wait Forever", "comando": "!play I Can Wait Forever"},
+  {"artista": "Alicia Keys", "musica": "You Don't Know My Name", "comando": "!play You Don't Know"},
+  {"artista": "Alphaville", "musica": "Big in Japan", "comando": "!play Big in Japan"},
+  {"artista": "Bad Religion", "musica": "American Jesus", "comando": "!play american jesus"},
+  {"artista": "Bad Religion", "musica": "You", "comando": "!play you"},
+  {"artista": "Barry Manilow", "musica": "Mandy", "comando": "!play Mandy"},
+  {"artista": "Bee Gees", "musica": "Wish You Were Here", "comando": "!play Wish You Were Here"},
+  {"artista": "Berlin", "musica": "Take My Breath Away Love Theme from", "comando": "!play Take My Breath Away"},
+  {"artista": "Beto Guedes", "musica": "O Sal Da Terra", "comando": "!play O Sal Da Terra"},
+  {"artista": "Bezerra Da Silva", "musica": "Malandro É Malandro E Mané É Mané", "comando": "!play Malandro É Malandro E Mané É Mané"},
+  {"artista": "Billy Joel", "musica": "Honesty", "comando": "!play Honesty"},
+  {"artista": "Billy Joel", "musica": "Piano Man", "comando": "!play Piano Man"},
+  {"artista": "Bon Jovi", "musica": "Bed Of Roses", "comando": "!play Bed Of Roses"},
+  {"artista": "Bon Jovi", "musica": "Never Say Goodbye", "comando": "!play Never Say Goodbye"},
+  {"artista": "Bonde do Tigrão", "musica": "Cerol na Mão", "comando": "!play cerol"},
+  {"artista": "Bonde do Tigrão", "musica": "o baile todo", "comando": "!play O Baile Todo"},
+  {"artista": "Bruce Hornsby", "musica": "The Way It Is", "comando": "!play The Way It Is"},
+  {"artista": "Bryan Adams", "musica": "Heaven", "comando": "!play Heaven"},
+  {"artista": "Charlie Brown Jr.", "musica": "Só Os Loucos Sabem", "comando": "!play Só Os Loucos"},
+  {"artista": "Claudinho & Buchecha", "musica": "Quer Dançar", "comando": "!play Quer Dançar"},
+  {"artista": "Cleiton & Camargo", "musica": "Quando Um Grande Amor Se Faz", "comando": "!play Quando Um Grande Amor Se Faz"},
+  {"artista": "Colin Firth", "musica": "Dancing Queen", "comando": "!play Dancing Queen"},
+  {"artista": "Consciência Humana", "musica": "Lembrança", "comando": "!play Lembrança"},
+  {"artista": "Coolio", "musica": "Gangsta's Paradise", "comando": "!play paradise"},
+  {"artista": "Cyndi Lauper", "musica": "All Through the Night", "comando": "!play the Night"},
+  {"artista": "Cyndi Lauper", "musica": "Girls Just Want to Have Fun", "comando": "!play Girls Just Want"},
+  {"artista": "Cyndi Lauper", "musica": "Time After Time", "comando": "!play Time After"},
+  {"artista": "Cyndi Lauper", "musica": "True Colors", "comando": "!play True Colors"},
+  {"artista": "Dave Darell", "musica": "Children (Club Radio Edit)", "comando": "!play Children (Club Radio Edit)"},
+  {"artista": "David Garfield", "musica": "The Highways of My Life", "comando": "!play The Highways of My Life"},
+  {"artista": "Deborah Blando", "musica": "Innocence", "comando": "!play Innocence"},
+  {"artista": "Depeche Mode", "musica": "Enjoy the Silence", "comando": "!play Enjoy the Silence"},
+  {"artista": "Depeche Mode", "musica": "Strangelove", "comando": "!play Strangelove"},
+  {"artista": "Desireless", "musica": "Voyage voyage", "comando": "!play Voyage voyage"},
+  {"artista": "Detonautas", "musica": "O dia que não terminou", "comando": "!play O dia que não terminou"},
+  {"artista": "Dionne Warwick", "musica": "That's What Friends Are For", "comando": "!play That's What Friends Are For"},
+  {"artista": "Duran Duran", "musica": "Come Undone", "comando": "!play Come Undone"},
+  {"artista": "Duran Duran", "musica": "save a prayer", "comando": "!play save"},
+  {"artista": "Ed Sheeran", "musica": "Perfect", "comando": "!play Perfect"},
+  {"artista": "Elis Regina", "musica": "Águas De Março", "comando": "!play Águas De Março"},
+  {"artista": "Elton John", "musica": "Believe", "comando": "!play Believe"},
+  {"artista": "Elton John", "musica": "Don't Go Breaking My Heart", "comando": "!play Don't Go Breaking"},
+  {"artista": "Elton John", "musica": "Goodbye Yellow Brick Road", "comando": "!play Goodbye Yellow"},
+  {"artista": "Elton John", "musica": "Hold Me Closer", "comando": "!play Hold Me Closer"},
+  {"artista": "Elton John", "musica": "I'm Still Standing", "comando": "!play I'm Still Standing"},
+  {"artista": "Elton John", "musica": "Nikita", "comando": "!play Nikita"},
+  {"artista": "Elton John", "musica": "Sorry Seems To Be The Hardest Word", "comando": "!play Sorry Seems To Be"},
+  {"artista": "Elton John", "musica": "Your Song", "comando": "!play Your Song"},
+  {"artista": "Engenheiros do Hawaii", "musica": "Era um Garoto, Que Como Eu,", "comando": "!play Era um Garoto, Que Como Eu,"},
+  {"artista": "Engenheiros do Hawaii", "musica": "Infinita Highway", "comando": "!play Infinita Highway"},
+  {"artista": "Engenheiros do Hawaii", "musica": "Terra De Gigantes / Números (Ao Vivo)", "comando": "!play Terra De Gigantes"},
+  {"artista": "Erasure", "musica": "A Little Respect", "comando": "!play A Little Respect"},
+  {"artista": "Eurythmics", "musica": "Sweet Dreams Are Made of This 2005 Remaster", "comando": "!play Sweet Dreams"},
+  {"artista": "Eurythmics", "musica": "There Must Be an Angel Playing with My Heart", "comando": "!play There Must"},
+  {"artista": "F.R. David", "musica": "Words Original Version 1983", "comando": "!play Words"},
+  {"artista": "Fabio Jr.", "musica": "Alma Gêmea", "comando": "!play Alma Gêmea"},
+  {"artista": "Fabio Jr.", "musica": "Caça e Caçador", "comando": "!play Caça e Caçador"},
+  {"artista": "Fabio Jr.", "musica": "Felicidade (Gente Di Mare)", "comando": "!play Felicidade"},
+  {"artista": "Fabio Jr.", "musica": "Quando Gira o Mundo (Ao Vivo)", "comando": "!play Quando Gira o Mundo"},
+  {"artista": "Faith No More", "musica": "Epic", "comando": "!play Epic"},
+  {"artista": "Fine Young Cannibals", "musica": "She Drives Me Crazy", "comando": "!play She Drives Me Crazy"},
+  {"artista": "George Michael", "musica": "Careless Whisper", "comando": "!play Careless Whisper"},
+  {"artista": "George Michael", "musica": "Don't Let the Sun Go Down on Me", "comando": "!play Don't Let the Sun"},
+  {"artista": "George Michael", "musica": "Father Figure", "comando": "!play Father Figure"},
+  {"artista": "George Michael", "musica": "Freedom", "comando": "!play Freedom"},
+  {"artista": "George Michael", "musica": "One More Try", "comando": "!play One More Try"},
+  {"artista": "Gino Vannelli", "musica": "Living Inside Myself Live In LA", "comando": "!play Living Inside Myself"},
+  {"artista": "Green Day", "musica": "Boulevard of Broken Dreams", "comando": "!play Boulevard of Broken Dreams"},
+  {"artista": "Guilherme Arantes", "musica": "Brincar de Viver Ao Vivo", "comando": "!play Brincar de Viver Ao Vivo"},
+  {"artista": "Guilherme Arantes", "musica": "Cheia de Charme (Ao Vivo)", "comando": "!play Cheia de Charme"},
+  {"artista": "Guilherme Arantes", "musica": "Deixar Chover", "comando": "!play Deixar Chover"},
+  {"artista": "Guilherme Arantes", "musica": "Meu Mundo E Nada Mais", "comando": "!play Meu Mundo E Nada Mais"},
+  {"artista": "Guilherme Arantes", "musica": "Pedacinhos (Bye, Bye So Long)", "comando": "!play Pedacinhos"},
+  {"artista": "Guilherme Arantes", "musica": "Um Dia, Um Adeus", "comando": "!play Um Dia, Um Adeus"},
+  {"artista": "Guns N' Roses", "musica": "November Rain", "comando": "!play November Rain"},
+  {"artista": "Guns N' Roses", "musica": "Sweet Child O' Mine", "comando": "!play Sweet Child O' Mine"},
+  {"artista": "HypeRave", "musica": "Disparate Youth (Hypertechno)", "comando": "!play DISPARATE YOUTH"},
+  {"artista": "Icehouse", "musica": "No Promises", "comando": "!play No Promises"},
+  {"artista": "Information Society", "musica": "Repetition", "comando": "!play Repetition"},
+  {"artista": "Inner Circle", "musica": "Bad Boys", "comando": "!play Bad Boys"},
+  {"artista": "Irene Cara", "musica": "What A Feeling", "comando": "!play What A Feeling"},
+  {"artista": "Joana", "musica": "Tô Fazendo Falta", "comando": "!play Tô Fazendo Falta"},
+  {"artista": "Kate Bush", "musica": "Wuthering Heights", "comando": "!play Wuthering Heights"},
+  {"artista": "Kid Abelha", "musica": "Como eu quero", "comando": "!play Como eu quero"},
+  {"artista": "Kool & The Gang", "musica": "Cherish", "comando": "!play Cherish"},
+  {"artista": "Legião Urbana", "musica": "Angra Dos Reis", "comando": "!play Angra Dos Reis"},
+  {"artista": "Legião Urbana", "musica": "Eduardo e Mônica", "comando": "!play Eduardo"},
+  {"artista": "Legião Urbana", "musica": "Giz", "comando": "!play Giz"},
+  {"artista": "Legião Urbana", "musica": "Monte Castelo", "comando": "!play Monte Castelo"},
+  {"artista": "Legião Urbana", "musica": "O Mundo Anda Tão Complicado", "comando": "!play O Mundo"},
+  {"artista": "Legião Urbana", "musica": "Pais E Filhos", "comando": "!play Pais E Filhos"},
+  {"artista": "Legião Urbana", "musica": "Por Enquanto", "comando": "!play Por Enquanto"},
+  {"artista": "Legião Urbana", "musica": "Ser", "comando": "!play Ser"},
+  {"artista": "Legião Urbana", "musica": "Tempo Perdido", "comando": "!play Tempo Perdido"},
+  {"artista": "Legião Urbana", "musica": "Vento No Litoral", "comando": "!play Vento No Litoral"},
+  {"artista": "Legião Urbana", "musica": "Índios", "comando": "!play ndios"},
+  {"artista": "Linear", "musica": "Sending All My Love", "comando": "!play Sending All My Love"},
+  {"artista": "Lionel Richie", "musica": "Hello", "comando": "!play Hello"},
+  {"artista": "Luan & Vanessa", "musica": "Quatro Semanas de Amor (Sealed With a Kiss)", "comando": "!play Quatro Semanas de Amor"},
+  {"artista": "Lulu Santos", "musica": "A Cura", "comando": "!play A Cura"},
+  {"artista": "Lulu Santos", "musica": "Astronauta Album Version", "comando": "!play Astronauta"},
+  {"artista": "Lulu Santos", "musica": "Casa", "comando": "!play Casa"},
+  {"artista": "Lulu Santos", "musica": "Tempos modernos Remasterizado em 2001", "comando": "!play Tempos modernos"},
+  {"artista": "Lulu Santos", "musica": "Toda Forma de Amor", "comando": "!play Toda Forma de Amor"},
+  {"artista": "Lulu Santos", "musica": "Um pro Outro", "comando": "!play Um pro Outro"},
+  {"artista": "Madonna", "musica": "Don't Preach", "comando": "!play Don't Preach"},
+  {"artista": "Madonna", "musica": "Holiday", "comando": "!play Holiday"},
+  {"artista": "Madonna", "musica": "La Isla Bonita Extended Remix", "comando": "!play La Isla Bonita"},
+  {"artista": "Madonna", "musica": "Live to Tell", "comando": "!play Live to Tell"},
+  {"artista": "Madonna", "musica": "Material Girl", "comando": "!play Material Girl"},
+  {"artista": "Madonna", "musica": "Take a Bow", "comando": "!play Take a Bow"},
+  {"artista": "Mamonas Assassinas", "musica": "Bois Don't Cry", "comando": "!play Bois Don't Cry"},
+  {"artista": "Mamonas Assassinas", "musica": "Cabeça De Bagre II / Sample: Baby Elephant Walk", "comando": "!play Cabeça De Bagre II"},
+  {"artista": "Mamonas Assassinas", "musica": "Mundo Animal", "comando": "!play Mundo Animal"},
+  {"artista": "Mamonas Assassinas", "musica": "Pelados Em Santos", "comando": "!play Pelados Em Santos"},
+  {"artista": "Mamonas Assassinas", "musica": "Robocop Gay", "comando": "!play Robocop Gay"},
+  {"artista": "Mamonas Assassinas", "musica": "Uma Arlinda Mulher", "comando": "!play Uma Arlinda Mulher"},
+  {"artista": "Mamonas Assassinas", "musica": "Vira-Vira", "comando": "!play Vira-Vira"},
+  {"artista": "Marina Lima", "musica": "Fullgás", "comando": "!play Fullgás"},
+  {"artista": "Marina Lima", "musica": "Virgem", "comando": "!play virgem"},
+  {"artista": "Markinhos Moura", "musica": "Meu Mel", "comando": "!play Meu Mel"},
+  {"artista": "Matway", "musica": "Walking Away Infinity", "comando": "!play Walking Away"},
+  {"artista": "MC Marcinho", "musica": "Garota Nota 100", "comando": "!play Garota Nota 100"},
+  {"artista": "Metallica", "musica": "The Unforgiven", "comando": "!play The Unforgiven"},
+  {"artista": "Miami Sound Machine", "musica": "bad boy", "comando": "!play bad"},
+  {"artista": "Michael Jackson", "musica": "Earth Song", "comando": "!play Earth Song"},
+  {"artista": "Michael Jackson", "musica": "Stranger in Moscow", "comando": "!play Stranger in Moscow"},
+  {"artista": "Michael Jackson", "musica": "Thriller", "comando": "!play thriller"},
+  {"artista": "Michael Sembello", "musica": "Maniac", "comando": "!play Maniac"},
+  {"artista": "N-Trance", "musica": "Stayin' Alive", "comando": "!play stayin"},
+  {"artista": "Nelly Furtado", "musica": "Promiscuous", "comando": "!play Promiscuous"},
+  {"artista": "New Order", "musica": "Bizarre Love Triangle", "comando": "!play Love Triangle"},
+  {"artista": "Nirvana", "musica": "Smells Like Teen Spirit", "comando": "!play Smells Like Teen"},
+  {"artista": "No Mercy", "musica": "Baby Come Back", "comando": "!play Baby Come Back"},
+  {"artista": "No Mercy", "musica": "When I Die (Radio Version)", "comando": "!play When I Die"},
+  {"artista": "Oingo Boingo", "musica": "stay", "comando": "!play stay"},
+  {"artista": "Os Originais Do Samba", "musica": "Reunião de Bacanas", "comando": "!play Reunião de Bacanas"},
+  {"artista": "Os Paralamas do Sucesso", "musica": "Aonde Quer Que Eu Vá", "comando": "!play Aonde Quer Que Eu Vá"},
+  {"artista": "Os Paralamas do Sucesso", "musica": "Cuide Bem Do Seu Amor", "comando": "!play Cuide Bem Do Seu Amor"},
+  {"artista": "Os Paralamas do Sucesso", "musica": "Ela Disse Adeus", "comando": "!play Ela Disse Adeus"},
+  {"artista": "Os Paralamas do Sucesso", "musica": "Lanterna Dos Afogados", "comando": "!play Lanterna Dos Afogados"},
+  {"artista": "Os Paralamas do Sucesso", "musica": "Meu Erro", "comando": "!play Meu Erro"},
+  {"artista": "Os Paralamas do Sucesso", "musica": "Uma Brasileira", "comando": "!play Uma Brasileira"},
+  {"artista": "Oswaldo Montenegro", "musica": "Lua e Flor", "comando": "!play Lua e Flor"},
+  {"artista": "Patricia Marx", "musica": "Espelhos d'Água", "comando": "!play Espelhos"},
+  {"artista": "Patricia Marx", "musica": "Sonho de Amor", "comando": "!play Sonho de Amor"},
+  {"artista": "Patricia Marx", "musica": "Te Cuida Meu Bem", "comando": "!play Te Cuida Meu Bem"},
+  {"artista": "Patrick Hernandez", "musica": "Born to Be Alive The Original", "comando": "!play Born"},
+  {"artista": "Pet Shop Boys", "musica": "Always on My Mind 2003 Remaster", "comando": "!play Always"},
+  {"artista": "Pet Shop Boys", "musica": "Domino Dancing 2018 Remaster", "comando": "!play Domino"},
+  {"artista": "Pet Shop Boys", "musica": "West End Girls 2018 Remaster", "comando": "!play West"},
+  {"artista": "Phenomena", "musica": "Did It All for Love", "comando": "!play Did It All"},
+  {"artista": "Phenomena", "musica": "Don't Cry Tonight", "comando": "!play tonight"},
+  {"artista": "Phil Collins", "musica": "I Wish It Would Rain Down 2016 Remaster", "comando": "!play I Wish It Would"},
+  {"artista": "Phil Collins", "musica": "Two Hearts 2016 Remaster", "comando": "!play Two Hearts"},
+  {"artista": "Pink Floyd", "musica": "High Hopes Live", "comando": "!play High Hopes"},
+  {"artista": "Propaganda", "musica": "Duel Bittersweet", "comando": "!play Duel"},
+  {"artista": "Racionais MC's", "musica": "Capítulo 4 Versículo 3", "comando": "!play Capítulo 4 Versículo 3"},
+  {"artista": "Rascal Flatts", "musica": "Life is a Highway", "comando": "!play Life is a Highway"},
+  {"artista": "Realidade Cruel", "musica": "Depoimento de um Viciado", "comando": "!play Depoimento de um Viciado"},
+  {"artista": "Realidade Cruel", "musica": "Dia de Visita", "comando": "!play Dia de Visita"},
+  {"artista": "Remix", "musica": "Losing My Religion", "comando": "!play Losing My Religion"},
+  {"artista": "Remix Kingz", "musica": "Ghostbusters 808 Remix", "comando": "!play Ghostbusters"},
+  {"artista": "Rick James", "musica": "Super Freak", "comando": "!play Super Freak"},
+  {"artista": "Rita Lee", "musica": "Ovelha Negra (Ao Vivo)", "comando": "!play Ovelha Negra"},
+  {"artista": "Robert Miles", "musica": "Children Dream Version", "comando": "!play Children"},
+  {"artista": "Roberta Miranda", "musica": "Faz Amor Comigo", "comando": "!play Faz Amor Comigo"},
+  {"artista": "Rosana", "musica": "Direto no Olhar", "comando": "!play Direto no Olhar"},
+  {"artista": "Rosana", "musica": "Onde o Amor Me Leva", "comando": "!play Onde o Amor Me Leva"},
+  {"artista": "Roupa Nova", "musica": "a força do amor", "comando": "!play a força do amor"},
+  {"artista": "Roupa Nova", "musica": "A Viagem", "comando": "!play A Viagem"},
+  {"artista": "Roupa Nova", "musica": "agora sim", "comando": "!play agora sim"},
+  {"artista": "Roupa Nova", "musica": "Coração Pirata", "comando": "!play Coração Pirata"},
+  {"artista": "Roupa Nova", "musica": "deixa o amor acontecer", "comando": "!play deixa o amor acontecer"},
+  {"artista": "Roupa Nova", "musica": "Dona Ao Vivo", "comando": "!play Dona"},
+  {"artista": "Roupa Nova", "musica": "meu universo e voce", "comando": "!play meu universo"},
+  {"artista": "Roupa Nova", "musica": "Sapato Velho Ao Vivo", "comando": "!play Sapato Velho"},
+  {"artista": "Roupa Nova", "musica": "Trem Azul", "comando": "!play trem azul"},
+  {"artista": "Roupa Nova", "musica": "Whisky à Go-Go", "comando": "!play Whisky à Go-Go"},
+  {"artista": "Roxette", "musica": "Joyride", "comando": "!play Joyride"},
+  {"artista": "Roxette", "musica": "The Look", "comando": "!play The Look"},
+  {"artista": "Roy Orbison", "musica": "You Got It", "comando": "!play You Got It"},
+  {"artista": "RPM", "musica": "Olhar 43", "comando": "!play Olhar 43"},
+  {"artista": "Sampa Crew", "musica": "Me Dê uma Chance (A Carta)", "comando": "!play Me Dê uma Chance (A Carta)"},
+  {"artista": "Sandra", "musica": "Maria Magdalena Remastered 1992", "comando": "!play Maria Magdalena"},
+  {"artista": "Simon & Garfunkel", "musica": "Bridge Over Troubled Water", "comando": "!play Bridge Over Troubled Water"},
+  {"artista": "Sinéad O'Connor", "musica": "Nothing Compares 2 U", "comando": "!play Nothing Compares 2 U"},
+  {"artista": "Snap", "musica": "Rhythm Is a Dancer", "comando": "!play Rhythm Is a Dancer"},
+  {"artista": "Spandau Ballet", "musica": "True Live at Live Aid Wembley Stadium 13th July 1985", "comando": "!play True"},
+  {"artista": "Supertramp", "musica": "Soapbox Opera", "comando": "!play Soapbox Opera"},
+  {"artista": "Supertramp", "musica": "Take The Long Way Home", "comando": "!play way home"},
+  {"artista": "Supertramp", "musica": "The Logical", "comando": "!play The Logical"},
+  {"artista": "Survivor", "musica": "Eye of the Tiger", "comando": "!play Eye of the Tiger"},
+  {"artista": "Só Pra Contrariar", "musica": "A Barata", "comando": "!play A Barata"},
+  {"artista": "Só Pra Contrariar", "musica": "Minha Metade", "comando": "!play Minha Metade"},
+  {"artista": "Só Pra Contrariar", "musica": "Nosso Sonho Não é Ilusão", "comando": "!play Nosso Sonho Não é Ilusão"},
+  {"artista": "Só Pra Contrariar", "musica": "Quando é Amor", "comando": "!play Quando é Amor"},
+  {"artista": "Só Pra Contrariar", "musica": "Que Se Chama Amor", "comando": "!play Que Se Chama Amor"},
+  {"artista": "Só Pra Contrariar", "musica": "Sai da Minha Aba", "comando": "!play Sai da Minha Aba"},
+  {"artista": "Só Pra Contrariar", "musica": "te amar sem medo", "comando": "!play te amar sem medo"},
+  {"artista": "Só Pra Contrariar", "musica": "Tá Por Fora", "comando": "!play Tá Por Fora"},
+  {"artista": "Talk Talk", "musica": "It's My Life", "comando": "!play MY LIFE"},
+  {"artista": "Tears For Fears", "musica": "Everybody Wants To Rule The World", "comando": "!play Everybody Wants To Rule The World"},
+  {"artista": "Tears For Fears", "musica": "Sowing The Seeds Of Love", "comando": "!play Seeds Of Love"},
+  {"artista": "Tears For Fears", "musica": "Sowing The Seeds Of Love Alternate Mix", "comando": "!play Sowing The Seeds"},
+  {"artista": "Território Negro", "musica": "Aquele Abraço", "comando": "!play aquele abraço"},
+  {"artista": "The Alan Parsons Project", "musica": "Time", "comando": "!play Time"},
+  {"artista": "The Beatles", "musica": "Twist And Shout Remastered 2009", "comando": "!play Twist And Shout"},
+  {"artista": "The Beatles", "musica": "What Have I Done to Deserve This with Dusty Springfield 2018 Remaster", "comando": "!play What Have I Done to Deserve"},
+  {"artista": "The Bolshoi", "musica": "sunday", "comando": "!play sunday"},
+  {"artista": "The Cranberries", "musica": "Dreams", "comando": "!play Dreams"},
+  {"artista": "The Cranberries", "musica": "Linger", "comando": "!play Linger"},
+  {"artista": "The Cranberries", "musica": "So Cold In Ireland", "comando": "!play So Cold In Ireland"},
+  {"artista": "The Doggies", "musica": "Who Let The Dogs Out", "comando": "!play Who Let The Dogs"},
+  {"artista": "The Housemartins", "musica": "Build", "comando": "!play Build"},
+  {"artista": "The Human League", "musica": "Human Remastered 2003", "comando": "!play Human"},
+  {"artista": "The Outfield", "musica": "Your Love", "comando": "!play Your Love"},
+  {"artista": "The Verve", "musica": "Bitter Sweet Symphony Extended Version", "comando": "!play Bitter Sweet Symphony"},
+  {"artista": "Tim Maia", "musica": "Ela Partiu", "comando": "!play Ela Partiu"},
+  {"artista": "Tim Moore", "musica": "Yes", "comando": "!play Yes"},
+  {"artista": "Toquinho", "musica": "Aquarela", "comando": "!play Aquarela"},
+  {"artista": "Yahoo", "musica": "Mordida De Amor", "comando": "!play Mordida De Amor"},
+  {"artista": "Zizi Possi", "musica": "Perigo", "comando": "!play Perigo"},
+  {"artista": "Diane Watson", "musica": "Tonight I Celebrate My Love", "comando": "!play Tonight I Celebrate", "isNew": true},
+  {"artista": "Uns E Outros", "musica": "Carta aos Missionários", "comando": "!play Carta aos Missionários", "isNew": true},
+  {"artista": "Nenhum De Nós", "musica": "Camila, Camila", "comando": "!play camila", "isNew": true},
+  {"artista": "Earth, Wind & Fire", "musica": "After the Love Has Gone", "comando": "!play After the Love Has Gone", "isNew": true},
+  {"artista": "Thaïde & DJ Hum", "musica": "Sr. Tempo Bom", "comando": "!play Tempo Bom"},
+  {"artista": "Engenheiros do Hawaii", "musica": "Refrão De Bolero (Ao Vivo)", "comando": "!play Refrão De Bolero"},
+  {"artista": "Engenheiros do Hawaii", "musica": "Piano Bar", "comando": "!play Piano Bar"},
+  {"artista": "Lobão", "musica": "Noite e Dia", "comando": "!play Noite e Dia"},
+  {"artista": "Os Paralamas do Sucesso", "musica": "Romance Ideal", "comando": "!play Romance Ideal"},
+  {"artista": "Fat Family", "musica": "Jeito Sexy", "comando": "!play Jeito Sexy"},
+  {"artista": "Tim Maia", "musica": "Leva", "comando": "!play leva"},
+  {"artista": "José Augusto", "musica": "Aguenta Coração", "comando": "!play Aguenta Coração"},
+  {"artista": "José Augusto", "musica": "Sábado", "comando": "!play Sábado"},
+  {"artista": "José Augusto", "musica": "Sonho por Sonho", "comando": "!play Sonho por Sonho"},
+  {"artista": "Marcelo Augusto", "musica": "Completamente Apaixonados", "comando": "!play Completamente Apaixonados"},
+
+  // ---------- NOVIDADES ----------
+  {"artista": "Fat Family", "musica": "Fim De Tarde", "comando": "!play fim de tarde", "isNew": true},
+  {"artista": "As Meninas", "musica": "Xibom Bom Bom", "comando": "!play xibom", "isNew": true},
+  {"artista": "Braga Boys", "musica": "Uma Bomba", "comando": "!play uma bomba", "isNew": true},
+  {"artista": "Phil Collins", "musica": "Another Day in Paradise", "comando": "!play Another Day", "isNew": true},
+  {"artista": "Gigi D'Agostino", "musica": "I'll Fly With You", "comando": "!play With You", "isNew": true},
+  {"artista": "Biquini Cavadão", "musica": "Quanto Tempo Demora um Mês", "comando": "!play Quanto Tempo Demora", "isNew": true},
+  {"artista": "Capital Inicial", "musica": "Primeiros Erros", "comando": "!play Primeiros Erros", "isNew": true},
+  {"artista": "Capital Inicial", "musica": "À Sua Maneira", "comando": "!play À Sua Maneira", "isNew": true},
+  {"artista": "Capital Inicial", "musica": "Não Olhe Pra Trás", "comando": "!play Não Olhe Pra Trás", "isNew": true},
+  {"artista": "Capital Inicial", "musica": "Fogo (Ao Vivo)", "comando": "!play Fogo Ao Vivo", "isNew": true},
+  {"artista": "Biquini Cavadão", "musica": "Vento Ventania", "comando": "!play Vento Ventania", "isNew": true},
+  {"artista": "Biquini Cavadão", "musica": "Janaína", "comando": "!play Janaína", "isNew": true}
+];
+
+// ---------- Lógica da página ----------
+const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const letraDe = s => { const c = norm(s).replace(/^[^a-z0-9]+/, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+
+// ordena por artista (sem acento) e depois por música
+SONGS.forEach(s => { s._busca = norm(s.artista + ' ' + s.musica); s._letra = letraDe(s.artista); });
+SONGS.sort((a, b) => a.artista.localeCompare(b.artista, 'pt', {sensitivity: 'base'}) || a.musica.localeCompare(b.musica, 'pt', {sensitivity: 'base'}));
+
+let currentLetter = 'ALL';
+let palavras = [];
+
+const searchInput = document.getElementById('search');
+const clearBtn = document.getElementById('clear');
+const listContainer = document.getElementById('list');
+const countContainer = document.getElementById('count');
+const emptyContainer = document.getElementById('empty');
+const footerCount = document.getElementById('footer-count');
+const alphabetBar = document.getElementById('alphabetBar');
+const filterNote = document.getElementById('filterNote');
+
+// contadores
+const porLetra = {};
+SONGS.forEach(s => { porLetra[s._letra] = (porLetra[s._letra] || 0) + 1; });
+const novas = SONGS.filter(s => s.isNew).length;
+alphabetBar.querySelector('[data-letter="NEW"]').insertAdjacentHTML('beforeend', ' <span class="n">' + novas + '</span>');
+
+// botões A-Z (letras sem artista ficam apagadas)
+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'alpha-btn';
+  btn.dataset.letter = letter;
+  btn.textContent = letter;
+  btn.setAttribute('aria-pressed', 'false');
+  const n = porLetra[letter] || 0;
+  if (!n) { btn.disabled = true; btn.title = 'Nenhum artista com ' + letter; }
+  else btn.title = n + (n === 1 ? ' música' : ' músicas');
+  alphabetBar.appendChild(btn);
+});
+
+function marcarFiltro(letter) {
+  currentLetter = letter;
+  alphabetBar.querySelectorAll('.alpha-btn').forEach(b => {
+    const on = b.dataset.letter === letter;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+}
+
+alphabetBar.addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn || btn.disabled) return;
+  marcarFiltro(btn.dataset.letter);
+  // escolheu uma letra/aba: limpa a busca pra não esconder nada
+  if (searchInput.value) { searchInput.value = ''; palavras = []; clearBtn.classList.remove('show'); }
+  renderSongs();
+});
+
+let espera;
+searchInput.addEventListener('input', () => {
+  clearBtn.classList.toggle('show', !!searchInput.value);
+  clearTimeout(espera);
+  espera = setTimeout(() => {
+    palavras = norm(searchInput.value).split(/\s+/).filter(Boolean);
+    renderSongs();
+  }, 120);
+});
+clearBtn.addEventListener('click', () => {
+  searchInput.value = ''; palavras = []; clearBtn.classList.remove('show');
+  renderSongs(); searchInput.focus();
+});
+
+// texto seguro + destaque do que foi buscado
+function escapar(t) {
+  return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function destacar(texto) {
+  if (!palavras.length) return escapar(texto);
+  const base = norm(texto);   // mesmo tamanho do texto original na maioria dos casos
+  if (base.length !== texto.length) return escapar(texto);
+  const marcas = new Array(texto.length).fill(false);
+  palavras.forEach(p => { let i = base.indexOf(p); while (i !== -1) { for (let k = i; k < i + p.length; k++) marcas[k] = true; i = base.indexOf(p, i + 1); } });
+  let html = '', dentro = false;
+  for (let i = 0; i < texto.length; i++) {
+    if (marcas[i] && !dentro) { html += '<mark>'; dentro = true; }
+    if (!marcas[i] && dentro) { html += '</mark>'; dentro = false; }
+    html += escapar(texto[i]);
+  }
+  return html + (dentro ? '</mark>' : '');
+}
+
+function renderSongs() {
+  const buscando = palavras.length > 0;
+  const filtered = SONGS.filter(song => {
+    if (buscando) return palavras.every(p => song._busca.includes(p)); // busca vale pra TODAS as músicas
+    if (currentLetter === 'NEW') return !!song.isNew;
+    if (currentLetter !== 'ALL') return song._letra === currentLetter;
+    return true;
+  });
+
+  if (buscando && currentLetter !== 'ALL') filterNote.textContent = 'buscando em todas as músicas (filtro de letra ignorado)';
+  else filterNote.textContent = '';
+
+  countContainer.textContent = `Exibindo ${filtered.length} de ${SONGS.length} músicas`;
+  footerCount.textContent = `${SONGS.length} músicas no total · toque em copiar e cole no chat`;
+
+  const frag = document.createDocumentFragment();
+  filtered.forEach(song => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `
+      <div class="info">
+        <div class="artist">${destacar(song.artista)}</div>
+        <div class="song"><span>${destacar(song.musica)}</span>${song.isNew ? '<span class="new-badge">Nova</span>' : ''}</div>
+      </div>
+      <div class="cmd-row">
+        <div class="cmd-text">${escapar(song.comando)}</div>
+        <button class="copy-btn" type="button" aria-label="Copiar comando de ${escapar(song.musica)}">Copiar</button>
+      </div>`;
+    row.querySelector('.copy-btn').addEventListener('click', e => copyCommand(e.currentTarget, song.comando));
+    frag.appendChild(row);
+  });
+  listContainer.replaceChildren(frag);
+  emptyContainer.style.display = filtered.length ? 'none' : 'block';
+}
+
+// copiar: usa a área de transferência; se o navegador bloquear, usa o jeito antigo
+function copiarTexto(texto) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+  return new Promise((ok, falha) => {
+    const t = document.createElement('textarea');
+    t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy') ? ok() : falha(); } catch (e) { falha(e); }
+    t.remove();
+  });
+}
+function copyCommand(button, text) {
+  copiarTexto(text).then(() => {
+    button.textContent = 'Copiado! ✓';
+    button.classList.add('copied');
+  }).catch(() => {
+    button.textContent = 'Copie manual';
+  }).finally(() => {
+    setTimeout(() => { button.textContent = 'Copiar'; button.classList.remove('copied'); }, 1500);
+  });
+}
+
+renderSongs();
+</script>
 </body>
 </html>
