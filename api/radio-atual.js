@@ -31,7 +31,11 @@ async function chamarPlanilha(corpo) {
     body: JSON.stringify({ token, app: "radio-da-live", ...corpo })
   });
   if (!resposta.ok) throw new Error("planilha respondeu HTTP " + resposta.status);
-  return resposta.json();
+  const dados = await resposta.json();
+  if (dados.ok === false) {
+    throw new Error("planilha: " + String(dados.erro || "erro desconhecido").slice(0, 200));
+  }
+  return dados;
 }
 
 module.exports = async (req, res) => {
