@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Playlist da Live — Lasinfo & Lazer</title>
+<title>Rádio da Live — Ouça junto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -14,6 +14,8 @@
     --text:#f3edff; --muted:#b8a9dd; --line:rgba(243,237,255,0.12);
     --card:#1c0f38;
     --ml-yellow:#ffe600;
+    --green:#52e29d;
+    --green-dark:#10251c;
   }
   *{box-sizing:border-box;}
   html,body{height:100%;}
@@ -28,8 +30,7 @@
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
   }
-  .wrap{max-width:760px; margin:0 auto; padding:36px 20px 60px;}
-
+  .wrap{max-width:760px; margin:0 auto; padding:28px 18px 60px;}
   .grid-line{
     position:fixed; inset:0; pointer-events:none; z-index:0;
     background-image:
@@ -41,101 +42,185 @@
   }
   .content{position:relative; z-index:1;}
 
-  header{text-align:left; margin-bottom:20px;}
-  .eyebrow{font-family:'Space Mono',monospace; font-size:12px; color:var(--cyan); margin-bottom:10px;}
+  header{text-align:left; margin-bottom:18px;}
+  .eyebrow{font-family:'Space Mono',monospace; font-size:12px; color:var(--cyan); margin-bottom:8px; letter-spacing:.04em;}
   h1{
     font-family:'Audiowide',sans-serif; font-weight:400;
-    font-size:clamp(24px,5vw,34px); line-height:1.2; margin:0 0 10px;
+    font-size:clamp(22px,5vw,32px); line-height:1.2; margin:0 0 8px;
     color:var(--text);
     text-shadow:0 0 18px rgba(255,63,164,0.45);
   }
   .lede{color:var(--muted); font-size:14.5px; max-width:56ch; margin:0;}
   .lede b{color:var(--text);}
 
-  /* Caixa superior: Música + "Las Indica" */
-  .top-widgets {
-    display: grid; grid-template-columns: 1fr; gap: 16px; margin: 24px 0;
+  /* ---- Player card ---- */
+  .radio-card{
+    margin:18px 0 22px;
+    padding:20px;
+    border:1px solid rgba(104,83,148,.55);
+    border-radius:20px;
+    background:linear-gradient(145deg,#201539 0%,#151a2c 55%,#111b27 100%);
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
   }
-  @media(min-width: 580px){
-    .top-widgets { grid-template-columns: 1fr 1fr; }
+  .radio-head{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:12px; flex-wrap:wrap; margin-bottom:14px;
+  }
+  .radio-head h2{margin:4px 0 0; color:#fff; font-size:clamp(20px,4.5vw,24px); font-weight:800;}
+  .radio-status{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'Space Mono',monospace; font-size:12px; font-weight:700;
+    padding:6px 10px; border-radius:999px;
+    background:rgba(100,228,165,.12); color:#64e4a5;
+    border:1px solid rgba(100,228,165,.25);
+  }
+  .radio-status.off{
+    background:rgba(255,120,120,.1); color:#ff9b9b;
+    border-color:rgba(255,120,120,.25);
   }
 
-  .widget-box {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: center;
+  .now-playing{
+    display:flex; align-items:center; gap:14px;
+    padding:14px; background:#0e1020; border-radius:14px;
+    border:1px solid rgba(60,54,85,.6); margin-bottom:14px;
   }
-  .widget-title { font-family:'Space Mono',monospace; font-size:12px; color:var(--cyan); margin-bottom:8px; font-weight:700; }
-  audio { width: 100%; border-radius: 8px; outline: none; margin-top: 6px; height: 36px; }
+  .cover-wrap{
+    flex-shrink:0; width:72px; height:72px; border-radius:12px;
+    overflow:hidden; background:#282044; position:relative;
+  }
+  .cover-wrap img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .cover-wrap .fallback{
+    position:absolute; inset:0; display:grid; place-items:center;
+    font-size:28px; background:#282044;
+  }
+  .np-meta{min-width:0; flex:1;}
+  .np-meta small{
+    display:block; color:#83e3bf; font-size:11px;
+    letter-spacing:.08em; font-family:'Space Mono',monospace; margin-bottom:4px;
+  }
+  .np-meta strong{
+    display:block; font-size:clamp(15px,3.5vw,17px); line-height:1.3;
+    overflow-wrap:anywhere;
+  }
+  .np-requester{
+    display:block; color:#c6bbd7; font-size:13px; margin-top:6px;
+  }
+  .np-requester[hidden]{display:none;}
+  .np-listeners{
+    font-family:'Space Mono',monospace; font-size:12px;
+    color:var(--muted); margin-top:6px;
+  }
 
-  /* Bloco Las Indica (Mercado Livre) */
-  .ad-box {
-    background: linear-gradient(135deg, #1c0f38, #2a154f);
-    border: 1px solid var(--ml-yellow);
-    position: relative; overflow: hidden;
+  .player-bar{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    padding:12px 14px; background:#0e1020; border-radius:14px;
+    border:1px solid rgba(60,54,85,.6);
   }
-  .ad-tag {
-    background: var(--ml-yellow); color: #111; font-size: 10px;
-    font-weight: 800; padding: 2px 6px; border-radius: 4px;
-    display: inline-block; margin-bottom: 6px; text-transform: uppercase; width: fit-content;
+  .play-btn{
+    flex-shrink:0; width:52px; height:52px; border:0; border-radius:50%;
+    background:linear-gradient(135deg, var(--green), #3bcf88);
+    color:var(--green-dark); font-size:20px; font-weight:800;
+    cursor:pointer; display:grid; place-items:center;
+    box-shadow:0 6px 18px rgba(82,226,157,.25);
+    transition:transform .15s ease, box-shadow .15s ease;
   }
-  .ad-name { font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 8px; line-height: 1.3; }
-  .ad-btn {
-    display: inline-block; background: var(--ml-yellow); color: #111;
-    padding: 8px 14px; border-radius: 8px; font-weight: 800;
-    font-size: 12px; text-decoration: none; text-align: center; transition: all 0.2s ease;
+  .play-btn:hover{transform:scale(1.04); box-shadow:0 8px 22px rgba(82,226,157,.35);}
+  .play-btn:active{transform:scale(.97);}
+  .play-btn.playing{background:linear-gradient(135deg, var(--pink), var(--purple)); color:#fff;}
+  .vol-wrap{flex:1; min-width:120px; display:flex; align-items:center; gap:10px;}
+  .vol-wrap input[type=range]{
+    flex:1; accent-color:var(--green); height:6px; cursor:pointer;
   }
-  .ad-btn:hover { background: #ffd000; transform: translateY(-1px); }
+  .vol-label{font-size:12px; color:var(--muted); font-family:'Space Mono',monospace; min-width:3ch;}
+  .player-state{
+    font-size:12px; color:var(--muted); width:100%;
+    font-family:'Space Mono',monospace; margin-top:2px;
+  }
+  audio{display:none;}
 
-  .search-box{
-    margin:20px 0 10px; position:sticky; top:12px; z-index:5;
+  .live-note{
+    margin:12px 0 0; font-size:13px; color:#b8abc9; line-height:1.45;
+    padding:10px 12px; background:rgba(51,42,17,.45); border-radius:10px;
+    border:1px solid rgba(255,231,163,.15); color:#ffe7a3;
   }
-  .search-box input{
-    width:100%; padding:16px 18px; border-radius:12px;
+
+  h2.section-title{
+    font-size:clamp(18px,4vw,22px); margin:28px 0 6px; color:var(--text);
+  }
+
+  /* ads */
+  .top-widgets{display:grid; grid-template-columns:1fr; gap:16px; margin:18px 0;}
+  .widget-box{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:14px; padding:18px; display:flex; flex-direction:column; justify-content:center;
+    min-width:0;
+  }
+  .ad-box{
+    background:linear-gradient(135deg,#1c0f38,#2a154f);
+    border:1px solid var(--ml-yellow); position:relative; overflow:hidden;
+  }
+  .ad-tag{
+    background:var(--ml-yellow); color:#111; font-size:10px;
+    font-weight:800; padding:2px 6px; border-radius:4px;
+    display:inline-block; margin-bottom:6px; text-transform:uppercase; width:fit-content;
+  }
+  .ad-name{font-weight:700; font-size:14px; color:var(--text); margin-bottom:8px; line-height:1.3; min-height:3.9em; overflow-wrap:anywhere;}
+  .ad-btn{
+    display:inline-block; background:var(--ml-yellow); color:#111;
+    padding:8px 14px; border-radius:8px; font-weight:800;
+    font-size:12px; text-decoration:none; text-align:center; transition:all .2s ease;
+  }
+  .ad-btn:hover{background:#ffd000; transform:translateY(-1px);}
+  .ad-controls{display:flex; align-items:center; justify-content:center; gap:12px; margin-top:12px;}
+  .ad-controls button{
+    border:1px solid var(--line); border-radius:6px; background:var(--bg2);
+    color:var(--text); padding:6px 10px; cursor:pointer; min-height:32px;
+  }
+  #ad-count{color:var(--muted); font-family:'Space Mono',monospace; font-size:11px;}
+
+  /* search */
+  .search-box{margin:20px 0 10px; position:sticky; top:12px; z-index:5;}
+  .search-wrap{position:relative;}
+  .search-wrap input{
+    width:100%; padding:16px 48px 16px 18px; border-radius:12px;
     border:1px solid var(--line); background:var(--card); color:var(--text);
     font-size:16px; font-family:'Manrope',sans-serif;
-    box-shadow:0 10px 30px -12px rgba(0,0,0,0.6);
+    box-shadow:0 10px 30px -12px rgba(0,0,0,.6);
   }
-  .search-box input::placeholder{color:var(--muted);}
-  .search-box input:focus{outline:2px solid var(--pink); outline-offset:2px;}
+  .search-wrap input::placeholder{color:var(--muted);}
+  .search-wrap input:focus{outline:2px solid var(--pink); outline-offset:2px;}
+  .clear-btn{
+    position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    width:36px; height:36px; border:none; border-radius:8px;
+    background:var(--bg2); color:var(--muted); font-size:18px; cursor:pointer; display:none;
+  }
+  .clear-btn.show{display:block;}
+  .clear-btn:hover{color:var(--text); background:var(--purple);}
   .search-hint{
     font-family:'Space Mono',monospace; font-size:11px; color:var(--muted);
     margin:6px 2px 0;
   }
 
-  /* Filtro por Letras do Alfabeto */
-  .alphabet-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-bottom: 16px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    padding: 10px;
-    border-radius: 12px;
+  .alphabet-bar{
+    display:flex; flex-wrap:wrap; gap:4px; margin-bottom:16px;
+    background:var(--card); border:1px solid var(--line);
+    padding:10px; border-radius:12px;
   }
-  .alpha-btn {
-    background: var(--bg2);
-    border: 1px solid var(--line);
-    color: var(--muted);
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 6px 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.15s ease;
+  .alpha-btn{
+    background:var(--bg2); border:1px solid var(--line); color:var(--muted);
+    font-family:'Space Mono',monospace; font-size:11px; font-weight:700;
+    padding:6px 10px; border-radius:6px; cursor:pointer; transition:all .15s ease;
   }
-  .alpha-btn:hover {
-    background: var(--purple);
-    color: var(--text);
-    border-color: var(--purple);
-  }
-  .alpha-btn.active {
-    background: var(--pink);
-    color: var(--bg);
-    border-color: var(--pink);
-  }
-
+  .alpha-btn:hover{background:var(--purple); color:var(--text); border-color:var(--purple);}
+  .alpha-btn.active{background:var(--pink); color:var(--bg); border-color:var(--pink);}
+  .alpha-btn.new-btn{color:var(--pink); border-color:rgba(255,63,164,.35);}
+  .alpha-btn.new-btn.active{color:var(--bg);}
+  .alpha-btn:disabled{opacity:.3; cursor:default; background:transparent;}
+  .alpha-btn:disabled:hover{background:transparent; color:var(--muted); border-color:var(--line);}
+  .alpha-btn .n{font-size:10px; opacity:.85; margin-left:4px;}
+  .filter-note{font-family:'Space Mono',monospace; font-size:11px; color:var(--cyan); margin:-6px 2px 10px; min-height:14px;}
   .count{font-family:'Space Mono',monospace; font-size:12px; color:var(--muted); margin:14px 2px 16px;}
 
   .list{display:flex; flex-direction:column; gap:10px;}
@@ -145,14 +230,13 @@
   }
   .row .info{min-width:0; margin-bottom:12px;}
   .row .artist{font-family:'Space Mono',monospace; font-size:11.5px; color:var(--cyan); margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .row .song{font-weight:700; font-size:15px; color:var(--text); overflow-wrap:anywhere; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;}
-  .row .song mark{
-    background:rgba(255,63,164,0.35); color:inherit; border-radius:3px; padding:0 1px;
-  }
-  .new-badge {
-    background: var(--pink); color: #fff; font-size: 10px;
-    font-family: 'Space Mono', monospace; font-weight: 700;
-    padding: 2px 6px; border-radius: 4px; text-transform: uppercase;
+  .row .song{font-weight:700; font-size:15px; color:var(--text); overflow-wrap:anywhere; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .row .song mark, .row .artist mark{background:rgba(255,63,164,.35); color:inherit; border-radius:3px; padding:0 1px;}
+  .row .artist mark{background:rgba(38,232,255,.25);}
+  .new-badge{
+    background:var(--pink); color:#fff; font-size:10px;
+    font-family:'Space Mono',monospace; font-weight:700;
+    padding:2px 6px; border-radius:4px; text-transform:uppercase;
   }
   .cmd-row{
     display:flex; align-items:center; gap:10px;
@@ -172,46 +256,38 @@
     cursor:pointer; white-space:nowrap;
   }
   .copy-btn:active{transform:scale(0.97);}
-  .copy-btn.copied{background:linear-gradient(135deg, var(--cyan), #7dfcd0); }
+  .copy-btn.copied{background:linear-gradient(135deg, var(--cyan), #7dfcd0);}
 
   .empty{color:var(--muted); text-align:center; padding:40px 0; font-size:14px;}
-  .empty small{display:block; margin-top:6px; color:var(--muted); opacity:0.8;}
-
+  .empty small{display:block; margin-top:6px; color:var(--muted); opacity:.8;}
   .row-footer{margin-top:40px; color:var(--muted); font-size:12.5px; text-align:center; border-top:1px solid var(--line); padding-top:18px;}
-
   :focus-visible{outline:2px solid var(--pink); outline-offset:2px;}
-  .ad-name { min-height: 3.9em; overflow-wrap: anywhere; }
-  .ad-controls { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:12px; }
-  .ad-controls button { border:1px solid var(--line); border-radius:6px; background:var(--bg2); color:var(--text); padding:6px 10px; cursor:pointer; min-height:32px; }
-  #ad-count { color:var(--muted); font-family:'Space Mono',monospace; font-size:11px; }
-  .widget-box { min-width:0; }
 
-  /* --- melhorias --- */
-  .search-box{position:sticky; top:12px; z-index:5;}
-  .search-wrap{position:relative;}
-  .search-wrap input{padding-right:48px;}
-  .clear-btn{position:absolute; right:8px; top:50%; transform:translateY(-50%); width:36px; height:36px;
-    border:none; border-radius:8px; background:var(--bg2); color:var(--muted); font-size:18px; cursor:pointer; display:none;}
-  .clear-btn.show{display:block;}
-  .clear-btn:hover{color:var(--text); background:var(--purple);}
-  .alpha-btn.new-btn{color:var(--pink); border-color:rgba(255,63,164,0.35);}
-  .alpha-btn.new-btn.active{color:var(--bg);}
-  .alpha-btn:disabled{opacity:.3; cursor:default; background:transparent;}
-  .alpha-btn:disabled:hover{background:transparent; color:var(--muted); border-color:var(--line);}
-  .alpha-btn .n{font-size:10px; opacity:.85; margin-left:4px;}
-  .filter-note{font-family:'Space Mono',monospace; font-size:11px; color:var(--cyan); margin:-6px 2px 10px; min-height:14px;}
-  .row .artist mark{background:rgba(38,232,255,0.25); color:inherit; border-radius:3px; padding:0 1px;}
-  @media (max-width:420px){ .alpha-btn{padding:6px 8px;} }
-  .top-widgets{grid-template-columns:1fr}
-  .radio-preview{margin:22px 0 28px;padding:25px;border:1px solid #685394;border-radius:20px;background:linear-gradient(130deg,#201539,#111b27);box-shadow:0 18px 50px #0005}
-  .radio-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.radio-head h2{margin:5px 0;color:#fff;font-size:25px}.radio-live{color:#64e4a5;font-weight:700;font-size:12px}.radio-song{display:flex;align-items:center;gap:16px;margin:22px 0;padding:17px;background:#0e1020;border-radius:14px}.radio-icon{width:54px;height:54px;display:grid;place-items:center;background:#282044;border-radius:12px;font-size:25px}.radio-song small{display:block;color:#83e3bf;font-size:11px;letter-spacing:.1em}.radio-song strong{display:block;margin-top:5px;font-size:17px}.radio-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.demo-play{border:0;border-radius:10px;background:#52e29d;color:#10251c;font-weight:800;padding:12px 22px}.demo-volume{flex:1;min-width:120px;accent-color:#52e29d}.demo-note{font-size:12px;color:#b8abc9;margin:12px 0 0}.preview-banner{background:#332a11;color:#ffe7a3;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:20px}
-  .player-mock{padding:18px;border-radius:14px;background:#0e1020;border:1px solid #3c3655}.mock-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.mock-play{border:0;border-radius:10px;background:#52e29d;color:#10251c;font-weight:800;padding:12px 22px}.mock-volume{flex:1;min-width:130px;accent-color:#52e29d}.mock-label{font-size:12px;color:#b8abc9;margin:12px 0 0}.radio-pedido{display:block;color:#c6bbd7;margin-top:6px}.radio-pedido[hidden]{display:none}.link-radio{color:#85efb9;font-size:13px}
+
+  .player-embed-wrap{
+    border-radius:14px; overflow:hidden;
+    border:1px solid rgba(60,54,85,.6);
+    background:#0e1020; min-height:90px;
+  }
+  .player-embed-wrap iframe{
+    width:100%; height:120px; border:0; display:block;
+    background:#0e1020;
+  }
+  .player-hint{
+    margin:10px 0 0; font-size:12px; color:var(--muted);
+    font-family:'Space Mono',monospace;
+  }
+
+  @media (max-width:420px){
+    .alpha-btn{padding:6px 8px;}
+    .cover-wrap{width:60px; height:60px;}
+    .play-btn{width:48px; height:48px;}
+    .radio-card{padding:16px;}
+  }
 </style>
 </head>
 <body>
-
 <div class="grid-line"></div>
-
 <div class="wrap content">
   <header>
     <div class="eyebrow">RÁDIO DA LIVE</div>
@@ -219,16 +295,46 @@
     <p class="lede">Acompanhe a rádio enquanto assiste à live e escolha o que quer ouvir a seguir.</p>
   </header>
 
-  <section class="radio-preview" aria-label="Prévia da rádio">
-    <div class="radio-head"><div><span class="eyebrow">SINTONIZADO NA LIVE</span><h2>Rádio da Live</h2></div><span class="radio-live" id="radio-situacao">● Verificando rádio</span></div>
-    <div class="radio-song"><div class="radio-icon" aria-hidden="true">📻</div><div><small>TOCANDO AGORA</small><strong id="radio-faixa">Consultando a rádio…</strong><span class="radio-pedido" id="radio-pedido" hidden></span></div></div>
-    <div class="player-mock"><div class="mock-controls"><a class="demo-play" href="https://radio-da-live.ismyradio.com/" target="_blank" rel="noopener">▶ Abrir rádio</a><span id="radio-ouvintes">Ouvintes: consultando…</span></div><p class="mock-label">A rádio abre em outra aba, onde você pode ajustar o volume.</p></div>
-    <p class="demo-note">🎧 <strong>Continue assistindo à live!</strong> Depois de iniciar a rádio, volte para a aba da transmissão e deixe a rádio aberta.</p>
+  <section class="radio-card" aria-label="Player da Rádio da Live">
+    <div class="radio-head">
+      <div>
+        <span class="eyebrow">SINTONIZADO NA LIVE</span>
+        <h2>Rádio da Live</h2>
+      </div>
+      <span class="radio-status" id="radio-situacao">● Verificando…</span>
+    </div>
+
+    <div class="now-playing">
+      <div class="cover-wrap">
+        <img id="radio-cover" alt="" hidden>
+        <div class="fallback" id="radio-cover-fallback" aria-hidden="true">📻</div>
+      </div>
+      <div class="np-meta">
+        <small>TOCANDO AGORA</small>
+        <strong id="radio-faixa">Consultando a rádio…</strong>
+        <span class="np-requester" id="radio-pedido" hidden></span>
+        <div class="np-listeners" id="radio-ouvintes">Ouvintes: consultando…</div>
+      </div>
+    </div>
+
+    <div class="player-embed-wrap" aria-label="Player de áudio">
+      <iframe
+        id="casterPlayer"
+        title="Player Rádio da Live"
+        src="https://radio-da-live.ismyradio.com/player"
+        allow="autoplay; encrypted-media"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+    <p class="player-hint">O áudio toca aqui nesta página — não precisa abrir outro site.</p>
+
+    <p class="live-note">🎧 <strong>Continue assistindo à live!</strong> Depois de iniciar a rádio aqui, volte para a aba da transmissão e deixe esta página aberta.</p>
   </section>
-  <h2>Escolha a próxima música</h2>
+
+  <h2 class="section-title">Escolha a próxima música</h2>
   <p class="lede">Pesquise, copie o comando e cole no chat da live.</p>
 
-  <!-- Som Ambiente + carrossel Las Indica -->
   <div class="top-widgets">
     <div class="widget-box ad-box" id="ad-carousel" role="region" aria-roledescription="carrossel" aria-label="Las Indica: produtos do Mercado Livre">
       <span class="ad-tag">Las Indica 🛒</span>
@@ -252,46 +358,81 @@
     <div class="search-hint">dica: pode digitar sem acento e em qualquer ordem · a busca procura em todas as músicas</div>
   </div>
 
-  <!-- Filtros: Novidades, Todas e letra do artista -->
   <div class="alphabet-bar" id="alphabetBar" role="group" aria-label="Filtrar músicas">
     <button type="button" class="alpha-btn new-btn" data-letter="NEW" aria-pressed="false">🔥 Novidades</button>
     <button type="button" class="alpha-btn active" data-letter="ALL" aria-pressed="true">Todas</button>
   </div>
   <div class="filter-note" id="filterNote" aria-live="polite"></div>
-
   <div class="count" id="count"></div>
-
   <div class="list" id="list"></div>
   <div class="empty" id="empty" style="display:none;">
     Nenhuma música encontrada.
     <small>Tente digitar só uma parte do nome, sem acento.</small>
   </div>
-
   <footer class="row-footer" id="footer-count">músicas · toque em copiar e cole no chat</footer>
 </div>
 
 <script>
+/* ========== STATUS DA RÁDIO (API existente) ========== */
 async function atualizarRadioPreview(){
   try {
-    const endpoint=location.protocol === 'file:' ? 'https://central-fala-ai.vercel.app/api/radio-status' : '/api/radio-status';
-    const r=await fetch(endpoint,{cache:'no-store'});
+    const endpoint = location.protocol === 'file:'
+      ? 'https://central-fala-ai.vercel.app/api/radio-status'
+      : '/api/radio-status';
+    const r = await fetch(endpoint, {cache:'no-store'});
     if(!r.ok) throw new Error('indisponível');
-    const d=await r.json();
-    document.getElementById('radio-situacao').textContent=d.online ? '● AO VIVO' : '● Rádio indisponível';
-    document.getElementById('radio-faixa').textContent=d.title || 'Rádio da Live';
-    const pedido=document.getElementById('radio-pedido');
-    const nome=typeof d.requester === 'string' ? d.requester.trim().slice(0,80) : '';
-    pedido.hidden=!nome;
-    pedido.textContent=nome ? `Pedido por: ${nome}` : '';
-    document.getElementById('radio-ouvintes').textContent=Number.isFinite(Number(d.listeners)) ? `${Number(d.listeners)} ouvindo agora` : 'Ouvintes indisponíveis';
+    const d = await r.json();
+
+    const situacao = document.getElementById('radio-situacao');
+    if(d.online){
+      situacao.textContent = '● AO VIVO';
+      situacao.classList.remove('off');
+    } else {
+      situacao.textContent = '● Rádio indisponível';
+      situacao.classList.add('off');
+    }
+
+    document.getElementById('radio-faixa').textContent = d.title || 'Rádio da Live';
+
+    const pedido = document.getElementById('radio-pedido');
+    const nome = typeof d.requester === 'string' ? d.requester.trim().slice(0,80) : '';
+    pedido.hidden = !nome;
+    pedido.textContent = nome ? ('Pedido por: ' + nome) : '';
+
+    document.getElementById('radio-ouvintes').textContent =
+      Number.isFinite(Number(d.listeners))
+        ? (Number(d.listeners) + ' ouvindo agora')
+        : 'Ouvintes indisponíveis';
+
+    const coverImg = document.getElementById('radio-cover');
+    const fallback = document.getElementById('radio-cover-fallback');
+    const cover = typeof d.cover === 'string' ? d.cover.trim() : '';
+    if(cover && (cover.startsWith('data:image/') || cover.startsWith('http'))){
+      coverImg.src = cover;
+      coverImg.alt = d.title || 'Capa da faixa';
+      coverImg.hidden = false;
+      fallback.style.display = 'none';
+      coverImg.onerror = () => {
+        coverImg.hidden = true;
+        fallback.style.display = 'grid';
+      };
+    } else {
+      coverImg.hidden = true;
+      coverImg.removeAttribute('src');
+      fallback.style.display = 'grid';
+    }
   } catch (_) {
-    document.getElementById('radio-faixa').textContent='Abra a rádio para ver o que está tocando';
-    document.getElementById('radio-situacao').textContent='● Status indisponível';
-    document.getElementById('radio-ouvintes').textContent='Ouvintes indisponíveis nesta prévia';
-    document.getElementById('radio-pedido').hidden=true;
+    document.getElementById('radio-faixa').textContent = 'Rádio da Live';
+    document.getElementById('radio-situacao').textContent = '● Status indisponível';
+    document.getElementById('radio-situacao').classList.add('off');
+    document.getElementById('radio-ouvintes').textContent = 'Ouvintes indisponíveis nesta prévia';
+    document.getElementById('radio-pedido').hidden = true;
   }
 }
-atualizarRadioPreview(); setInterval(atualizarRadioPreview,30000);
+atualizarRadioPreview();
+setInterval(atualizarRadioPreview, 20000);
+
+/* ========== ADS + PLAYLIST (preservados) ========== */
 const ADS = [
   { "nome": "Kit 2 Controles Sem Fio para PS2 — Crowley", "url": "https://meli.la/1UWTxKh" },
   { "nome": "Controle Compatível com PS3 Premium + Cabo — Preto", "url": "https://meli.la/11jCoZu" },
@@ -603,11 +744,10 @@ const SONGS = [
   {"artista": "Biquini Cavadão", "musica": "Janaína", "comando": "!play Janaína", "isNew": true}
 ];
 
-// ---------- Lógica da página ----------
+
 const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const letraDe = s => { const c = norm(s).replace(/^[^a-z0-9]+/, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
 
-// ordena por artista (sem acento) e depois por música
 SONGS.forEach(s => { s._busca = norm(s.artista + ' ' + s.musica); s._letra = letraDe(s.artista); });
 SONGS.sort((a, b) => a.artista.localeCompare(b.artista, 'pt', {sensitivity: 'base'}) || a.musica.localeCompare(b.musica, 'pt', {sensitivity: 'base'}));
 
@@ -619,31 +759,31 @@ const clearBtn = document.getElementById('clear');
 const listContainer = document.getElementById('list');
 const countContainer = document.getElementById('count');
 const emptyContainer = document.getElementById('empty');
+const filterNote = document.getElementById('filterNote');
 const footerCount = document.getElementById('footer-count');
 const alphabetBar = document.getElementById('alphabetBar');
-const filterNote = document.getElementById('filterNote');
 
-// contadores
 const porLetra = {};
-SONGS.forEach(s => { porLetra[s._letra] = (porLetra[s._letra] || 0) + 1; });
-const novas = SONGS.filter(s => s.isNew).length;
+let novas = 0;
+SONGS.forEach(s => {
+  porLetra[s._letra] = (porLetra[s._letra] || 0) + 1;
+  if (s.isNew) novas++;
+});
 alphabetBar.querySelector('[data-letter="NEW"]').insertAdjacentHTML('beforeend', ' <span class="n">' + novas + '</span>');
 
-// botões A-Z (letras sem artista ficam apagadas)
-'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter => {
+'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').forEach(L => {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'alpha-btn';
-  btn.dataset.letter = letter;
-  btn.textContent = letter;
+  btn.dataset.letter = L;
   btn.setAttribute('aria-pressed', 'false');
-  const n = porLetra[letter] || 0;
-  if (!n) { btn.disabled = true; btn.title = 'Nenhum artista com ' + letter; }
-  else btn.title = n + (n === 1 ? ' música' : ' músicas');
+  const n = porLetra[L] || 0;
+  btn.innerHTML = L + (n ? ' <span class="n">' + n + '</span>' : '');
+  if (!n) btn.disabled = true;
   alphabetBar.appendChild(btn);
 });
 
-function marcarFiltro(letter) {
+function setActiveLetter(letter) {
   currentLetter = letter;
   alphabetBar.querySelectorAll('.alpha-btn').forEach(b => {
     const on = b.dataset.letter === letter;
@@ -653,51 +793,44 @@ function marcarFiltro(letter) {
 }
 
 alphabetBar.addEventListener('click', e => {
-  const btn = e.target.closest('button');
+  const btn = e.target.closest('.alpha-btn');
   if (!btn || btn.disabled) return;
-  marcarFiltro(btn.dataset.letter);
-  // escolheu uma letra/aba: limpa a busca pra não esconder nada
-  if (searchInput.value) { searchInput.value = ''; palavras = []; clearBtn.classList.remove('show'); }
+  setActiveLetter(btn.dataset.letter);
   renderSongs();
 });
 
-let espera;
 searchInput.addEventListener('input', () => {
-  clearBtn.classList.toggle('show', !!searchInput.value);
-  clearTimeout(espera);
-  espera = setTimeout(() => {
-    palavras = norm(searchInput.value).split(/\s+/).filter(Boolean);
-    renderSongs();
-  }, 120);
+  const v = searchInput.value.trim();
+  clearBtn.classList.toggle('show', !!v);
+  palavras = norm(v).split(/\s+/).filter(Boolean);
+  renderSongs();
 });
 clearBtn.addEventListener('click', () => {
-  searchInput.value = ''; palavras = []; clearBtn.classList.remove('show');
-  renderSongs(); searchInput.focus();
+  searchInput.value = '';
+  clearBtn.classList.remove('show');
+  palavras = [];
+  searchInput.focus();
+  renderSongs();
 });
 
-// texto seguro + destaque do que foi buscado
-function escapar(t) {
-  return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function escapar(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function destacar(texto) {
-  if (!palavras.length) return escapar(texto);
-  const base = norm(texto);   // mesmo tamanho do texto original na maioria dos casos
-  if (base.length !== texto.length) return escapar(texto);
-  const marcas = new Array(texto.length).fill(false);
-  palavras.forEach(p => { let i = base.indexOf(p); while (i !== -1) { for (let k = i; k < i + p.length; k++) marcas[k] = true; i = base.indexOf(p, i + 1); } });
-  let html = '', dentro = false;
-  for (let i = 0; i < texto.length; i++) {
-    if (marcas[i] && !dentro) { html += '<mark>'; dentro = true; }
-    if (!marcas[i] && dentro) { html += '</mark>'; dentro = false; }
-    html += escapar(texto[i]);
-  }
-  return html + (dentro ? '</mark>' : '');
+  let t = escapar(texto);
+  if (!palavras.length) return t;
+  palavras.forEach(p => {
+    if (!p) return;
+    const re = new RegExp('(' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+    t = t.replace(re, '<mark>$1</mark>');
+  });
+  return t;
 }
 
 function renderSongs() {
   const buscando = palavras.length > 0;
   const filtered = SONGS.filter(song => {
-    if (buscando) return palavras.every(p => song._busca.includes(p)); // busca vale pra TODAS as músicas
+    if (buscando) return palavras.every(p => song._busca.includes(p));
     if (currentLetter === 'NEW') return !!song.isNew;
     if (currentLetter !== 'ALL') return song._letra === currentLetter;
     return true;
@@ -706,22 +839,24 @@ function renderSongs() {
   if (buscando && currentLetter !== 'ALL') filterNote.textContent = 'buscando em todas as músicas (filtro de letra ignorado)';
   else filterNote.textContent = '';
 
-  countContainer.textContent = `Exibindo ${filtered.length} de ${SONGS.length} músicas`;
-  footerCount.textContent = `${SONGS.length} músicas no total · toque em copiar e cole no chat`;
+  countContainer.textContent = 'Exibindo ' + filtered.length + ' de ' + SONGS.length + ' músicas';
+  footerCount.textContent = SONGS.length + ' músicas no total · toque em copiar e cole no chat';
 
   const frag = document.createDocumentFragment();
   filtered.forEach(song => {
     const row = document.createElement('div');
     row.className = 'row';
-    row.innerHTML = `
-      <div class="info">
-        <div class="artist">${destacar(song.artista)}</div>
-        <div class="song"><span>${destacar(song.musica)}</span>${song.isNew ? '<span class="new-badge">Nova</span>' : ''}</div>
-      </div>
-      <div class="cmd-row">
-        <div class="cmd-text">${escapar(song.comando)}</div>
-        <button class="copy-btn" type="button" aria-label="Copiar comando de ${escapar(song.musica)}">Copiar</button>
-      </div>`;
+    row.innerHTML =
+      '<div class="info">' +
+        '<div class="artist">' + destacar(song.artista) + '</div>' +
+        '<div class="song"><span>' + destacar(song.musica) + '</span>' +
+          (song.isNew ? '<span class="new-badge">Nova</span>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="cmd-row">' +
+        '<div class="cmd-text">' + escapar(song.comando) + '</div>' +
+        '<button class="copy-btn" type="button" aria-label="Copiar comando de ' + escapar(song.musica) + '">Copiar</button>' +
+      '</div>';
     row.querySelector('.copy-btn').addEventListener('click', e => copyCommand(e.currentTarget, song.comando));
     frag.appendChild(row);
   });
@@ -729,7 +864,6 @@ function renderSongs() {
   emptyContainer.style.display = filtered.length ? 'none' : 'block';
 }
 
-// copiar: usa a área de transferência; se o navegador bloquear, usa o jeito antigo
 function copiarTexto(texto) {
   if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
   return new Promise((ok, falha) => {
