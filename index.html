@@ -205,6 +205,7 @@
   .top-widgets{grid-template-columns:1fr}
   .radio-preview{margin:22px 0 28px;padding:25px;border:1px solid #685394;border-radius:20px;background:linear-gradient(130deg,#201539,#111b27);box-shadow:0 18px 50px #0005}
   .radio-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.radio-head h2{margin:5px 0;color:#fff;font-size:25px}.radio-live{color:#64e4a5;font-weight:700;font-size:12px}.radio-song{display:flex;align-items:center;gap:16px;margin:22px 0;padding:17px;background:#0e1020;border-radius:14px}.radio-icon{width:54px;height:54px;display:grid;place-items:center;background:#282044;border-radius:12px;font-size:25px}.radio-song small{display:block;color:#83e3bf;font-size:11px;letter-spacing:.1em}.radio-song strong{display:block;margin-top:5px;font-size:17px}.radio-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.demo-play{border:0;border-radius:10px;background:#52e29d;color:#10251c;font-weight:800;padding:12px 22px}.demo-volume{flex:1;min-width:120px;accent-color:#52e29d}.demo-note{font-size:12px;color:#b8abc9;margin:12px 0 0}.preview-banner{background:#332a11;color:#ffe7a3;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:20px}
+  .player-mock{padding:18px;border-radius:14px;background:#0e1020;border:1px solid #3c3655}.mock-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.mock-play{border:0;border-radius:10px;background:#52e29d;color:#10251c;font-weight:800;padding:12px 22px}.mock-volume{flex:1;min-width:130px;accent-color:#52e29d}.mock-label{font-size:12px;color:#b8abc9;margin:12px 0 0}.radio-pedido{display:block;color:#c6bbd7;margin-top:6px}.radio-pedido[hidden]{display:none}.link-radio{color:#85efb9;font-size:13px}
 </style>
 </head>
 <body>
@@ -220,10 +221,9 @@
 
   <section class="radio-preview" aria-label="Prévia da rádio">
     <div class="radio-head"><div><span class="eyebrow">SINTONIZADO NA LIVE</span><h2>Rádio da Live</h2></div><span class="radio-live" id="radio-situacao">● Verificando rádio</span></div>
-    <div class="radio-song"><div class="radio-icon" aria-hidden="true">📻</div><div><small>TOCANDO AGORA</small><strong id="radio-faixa">Consultando a rádio…</strong><span id="radio-pedido" hidden></span></div></div>
-    <div class="radio-controls"><a class="demo-play" href="https://radio-da-live.ismyradio.com/" target="_blank" rel="noopener">▶ Abrir rádio</a><span id="radio-ouvintes">Ouvintes: consultando…</span></div>
-    <p class="demo-note">🎧 <strong>Continue assistindo à live!</strong> Abra a rádio, dê play e volte para a aba da transmissão. Deixe a aba da rádio aberta para continuar ouvindo.</p>
-    <p class="demo-note">A rádio abre em outra aba.</p>
+    <div class="radio-song"><div class="radio-icon" aria-hidden="true">📻</div><div><small>TOCANDO AGORA</small><strong id="radio-faixa">Consultando a rádio…</strong><span class="radio-pedido" id="radio-pedido" hidden></span></div></div>
+    <div class="player-mock"><div class="mock-controls"><a class="demo-play" href="https://radio-da-live.ismyradio.com/" target="_blank" rel="noopener">▶ Abrir rádio</a><span id="radio-ouvintes">Ouvintes: consultando…</span></div><p class="mock-label">A rádio abre em outra aba, onde você pode ajustar o volume.</p></div>
+    <p class="demo-note">🎧 <strong>Continue assistindo à live!</strong> Depois de iniciar a rádio, volte para a aba da transmissão e deixe a rádio aberta.</p>
   </section>
   <h2>Escolha a próxima música</h2>
   <p class="lede">Pesquise, copie o comando e cole no chat da live.</p>
