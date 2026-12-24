@@ -50,7 +50,8 @@ module.exports = async (req, res) => {
       return res.status(200).json({
         title: normalizarTexto(dados.title, MAX_TITLE) || "Rádio da Live",
         cover: normalizarTexto(dados.cover, MAX_COVER),
-        updatedAt: normalizarTexto(dados.updatedAt, 80)
+        updatedAt: normalizarTexto(dados.updatedAt, 80),
+        requester: normalizarTexto(dados.requester, 80)
       });
     }
 
@@ -63,6 +64,12 @@ module.exports = async (req, res) => {
     }
 
     const title = normalizarTexto(recebido.title, MAX_TITLE);
+    if (recebido.acao === "marcar_pedido") {
+      const requester = normalizarTexto(recebido.requester, 80);
+      if (!title || !requester) return res.status(400).json({ erro: "informe faixa e nome" });
+      await chamarPlanilha({ acao: "marcar_pedido", title, requester });
+      return res.status(200).json({ ok: true });
+    }
     let cover = normalizarTexto(recebido.cover, MAX_COVER);
     if (!title) return res.status(400).json({ erro: "informe o título" });
     if (cover && !/^data:image\/(png|jpe?g|webp);base64,/i.test(cover)) {

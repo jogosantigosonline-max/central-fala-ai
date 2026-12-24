@@ -14,7 +14,8 @@ async function obterFaixaDoMixItUp() {
   const dados = await resposta.json();
   return {
     title: String(dados.title || "").trim().slice(0, 140),
-    cover: String(dados.cover || "").trim().slice(0, 45000)
+    cover: String(dados.cover || "").trim().slice(0, 45000),
+    requester: String(dados.requester || "").trim().slice(0, 80)
   };
 }
 
@@ -35,7 +36,8 @@ module.exports = async (_req, res) => {
       online: Boolean(fonte),
       listeners: Number.isFinite(listeners) ? listeners : 0,
       title: faixaMixItUp.title || String(titleCaster || "Rádio da Live").slice(0, 140),
-      cover: faixaMixItUp.cover || ""
+      cover: faixaMixItUp.cover || "",
+      requester: faixaMixItUp.requester || ""
     });
   } catch (erro) {
     console.error("Falha ao consultar rádio:", erro.message);
@@ -43,7 +45,8 @@ module.exports = async (_req, res) => {
       online: false,
       listeners: 0,
       title: faixaMixItUp.title || "Rádio da Live",
-      cover: faixaMixItUp.cover || ""
+      cover: faixaMixItUp.cover || "",
+      requester: faixaMixItUp.requester || ""
     });
   }
 };
