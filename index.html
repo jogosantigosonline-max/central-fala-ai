@@ -285,7 +285,7 @@
   </div>
 
   <div class="alphabet-bar" id="alphabetBar" role="group" aria-label="Filtrar">
-    <button type="button" class="alpha-btn new-btn" data-letter="NEW" aria-pressed="false">🔥 Novidades</button>
+    <button type="button" class="alpha-btn new-btn" data-letter="NEW" aria-pressed="false">🆕 Recém-adicionadas</button>
     <button type="button" class="alpha-btn active" data-letter="ALL" aria-pressed="true">Todas</button>
   </div>
   <div class="filter-note" id="filterNote" aria-live="polite"></div>
@@ -609,10 +609,10 @@ const SONGS = [
   {"artista": "Toquinho", "musica": "Aquarela", "comando": "!play Aquarela"},
   {"artista": "Yahoo", "musica": "Mordida De Amor", "comando": "!play Mordida De Amor"},
   {"artista": "Zizi Possi", "musica": "Perigo", "comando": "!play Perigo"},
-  {"artista": "Diane Watson", "musica": "Tonight I Celebrate My Love", "comando": "!play Tonight I Celebrate", "isNew": true},
-  {"artista": "Uns E Outros", "musica": "Carta aos Missionários", "comando": "!play Carta aos Missionários", "isNew": true},
-  {"artista": "Nenhum De Nós", "musica": "Camila, Camila", "comando": "!play camila", "isNew": true},
-  {"artista": "Earth, Wind & Fire", "musica": "After the Love Has Gone", "comando": "!play After the Love Has Gone", "isNew": true},
+  {"artista": "Diane Watson", "musica": "Tonight I Celebrate My Love", "comando": "!play Tonight I Celebrate"},
+  {"artista": "Uns E Outros", "musica": "Carta aos Missionários", "comando": "!play Carta aos Missionários"},
+  {"artista": "Nenhum De Nós", "musica": "Camila, Camila", "comando": "!play camila"},
+  {"artista": "Earth, Wind & Fire", "musica": "After the Love Has Gone", "comando": "!play After the Love Has Gone"},
   {"artista": "Thaïde & DJ Hum", "musica": "Sr. Tempo Bom", "comando": "!play Tempo Bom"},
   {"artista": "Engenheiros do Hawaii", "musica": "Refrão De Bolero (Ao Vivo)", "comando": "!play Refrão De Bolero"},
   {"artista": "Engenheiros do Hawaii", "musica": "Piano Bar", "comando": "!play Piano Bar"},
@@ -624,20 +624,47 @@ const SONGS = [
   {"artista": "José Augusto", "musica": "Sábado", "comando": "!play Sábado"},
   {"artista": "José Augusto", "musica": "Sonho por Sonho", "comando": "!play Sonho por Sonho"},
   {"artista": "Marcelo Augusto", "musica": "Completamente Apaixonados", "comando": "!play Completamente Apaixonados"},
+  {"artista": "Fat Family", "musica": "Fim De Tarde", "comando": "!play fim de tarde"},
+  {"artista": "As Meninas", "musica": "Xibom Bom Bom", "comando": "!play xibom"},
+  {"artista": "Braga Boys", "musica": "Uma Bomba", "comando": "!play uma bomba"},
+  {"artista": "Phil Collins", "musica": "Another Day in Paradise", "comando": "!play Another Day"},
+  {"artista": "Gigi D'Agostino", "musica": "I'll Fly With You", "comando": "!play With You"},
+  {"artista": "Biquini Cavadão", "musica": "Quanto Tempo Demora um Mês", "comando": "!play Quanto Tempo Demora"},
+  {"artista": "Capital Inicial", "musica": "Primeiros Erros", "comando": "!play Primeiros Erros"},
+  {"artista": "Capital Inicial", "musica": "À Sua Maneira", "comando": "!play À Sua Maneira"},
+  {"artista": "Capital Inicial", "musica": "Não Olhe Pra Trás", "comando": "!play Não Olhe Pra Trás"},
+  {"artista": "Capital Inicial", "musica": "Fogo (Ao Vivo)", "comando": "!play Fogo Ao Vivo"},
+  {"artista": "Biquini Cavadão", "musica": "Vento Ventania", "comando": "!play Vento Ventania"},
+  {"artista": "Biquini Cavadão", "musica": "Janaína", "comando": "!play Janaína"},
 
-  // ---------- NOVIDADES ----------
-  {"artista": "Fat Family", "musica": "Fim De Tarde", "comando": "!play fim de tarde", "isNew": true},
-  {"artista": "As Meninas", "musica": "Xibom Bom Bom", "comando": "!play xibom", "isNew": true},
-  {"artista": "Braga Boys", "musica": "Uma Bomba", "comando": "!play uma bomba", "isNew": true},
-  {"artista": "Phil Collins", "musica": "Another Day in Paradise", "comando": "!play Another Day", "isNew": true},
-  {"artista": "Gigi D'Agostino", "musica": "I'll Fly With You", "comando": "!play With You", "isNew": true},
-  {"artista": "Biquini Cavadão", "musica": "Quanto Tempo Demora um Mês", "comando": "!play Quanto Tempo Demora", "isNew": true},
-  {"artista": "Capital Inicial", "musica": "Primeiros Erros", "comando": "!play Primeiros Erros", "isNew": true},
-  {"artista": "Capital Inicial", "musica": "À Sua Maneira", "comando": "!play À Sua Maneira", "isNew": true},
-  {"artista": "Capital Inicial", "musica": "Não Olhe Pra Trás", "comando": "!play Não Olhe Pra Trás", "isNew": true},
-  {"artista": "Capital Inicial", "musica": "Fogo (Ao Vivo)", "comando": "!play Fogo Ao Vivo", "isNew": true},
-  {"artista": "Biquini Cavadão", "musica": "Vento Ventania", "comando": "!play Vento Ventania", "isNew": true},
-  {"artista": "Biquini Cavadão", "musica": "Janaína", "comando": "!play Janaína", "isNew": true}
+  // ---------- RECÉM ADICIONADAS ----------
+  {"artista": "Anastacia", "musica": "Cabrobro", "comando": "!play Cabrobro", "isNew": true},
+  {"artista": "Anastacia", "musica": "Fora De Controle", "comando": "!play Fora De Controle", "isNew": true},
+  {"artista": "Legião Urbana", "musica": "Metal Contra As Nuvens", "comando": "!play Metal Contra As Nuvens", "isNew": true},
+  {"artista": "Kelly Key", "musica": "Cachorrinho", "comando": "!play Cachorrinho", "isNew": true},
+  {"artista": "Kelly Key", "musica": "Baba", "comando": "!play Baba", "isNew": true},
+  {"artista": "Kelly Key", "musica": "Anjo", "comando": "!play Anjo", "isNew": true},
+  {"artista": "Kelly Key", "musica": "Escondido", "comando": "!play Escondido", "isNew": true},
+  {"artista": "Alceu Valença", "musica": "Tropicana", "comando": "!play Tropicana", "isNew": true},
+  {"artista": "Vanessa Paradis", "musica": "Joe Le Taxi", "comando": "!play Paradis", "isNew": true},
+  {"artista": "Claudinho & Buchecha", "musica": "Nosso Sonho", "comando": "!play Nosso Sonho", "isNew": true},
+  {"artista": "Falcão", "musica": "Oportunidade Única", "comando": "!play Oportunidade Única", "isNew": true},
+  {"artista": "Noel", "musica": "Silent Morning", "comando": "!play Silent Morning", "isNew": true},
+  {"artista": "Kid Abelha", "musica": "Eu Contra a Noite", "comando": "!play eu contra a noite", "isNew": true},
+  {"artista": "Shana", "musica": "Fallin Slowly", "comando": "!play Fallin Slowly", "isNew": true},
+  {"artista": "Kid Abelha", "musica": "3 Taças", "comando": "!play 3 taças", "isNew": true},
+  {"artista": "Titãs", "musica": "Epitáfio", "comando": "!play Epitáfio", "isNew": true},
+  {"artista": "Titãs", "musica": "É Preciso Saber Viver", "comando": "!play É preciso saber viver", "isNew": true},
+  {"artista": "Gabriel o Pensador", "musica": "Prá Onde Vai", "comando": "!play Prá Onde Vai", "isNew": true},
+  {"artista": "Pearl Jam", "musica": "Even Flow", "comando": "!play Even Flow", "isNew": true},
+  {"artista": "Katia", "musica": "Lembranças", "comando": "!play Lembranças", "isNew": true},
+  {"artista": "The Cranberries", "musica": "Ode To My Family", "comando": "!play Ode To My Family", "isNew": true},
+  {"artista": "Angélica", "musica": "Se A Gente Se Entender", "comando": "!play Se A Gente Se Entender", "isNew": true},
+  {"artista": "Capital Inicial", "musica": "Tudo Que Vai (Ao Vivo)", "comando": "!play Tudo Que Vai Ao Vivo", "isNew": true},
+  {"artista": "Tianastacia", "musica": "Sapo Antunes", "comando": "!play Sapo Antunes", "isNew": true},
+  {"artista": "Tianastacia", "musica": "Conto De Fraldas", "comando": "!play Conto De Fraldas", "isNew": true},
+  {"artista": "Biquini Cavadão", "musica": "Múmias", "comando": "!play Múmias", "isNew": true},
+  {"artista": "Biquini Cavadão", "musica": "Saber o Sabor", "comando": "!play Saber o Sabor", "isNew": true}
 ];
 
 
