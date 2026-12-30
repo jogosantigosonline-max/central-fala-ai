@@ -9,337 +9,236 @@
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#150a28; --bg2:#1f1040;
+    --bg:#12081f; --bg2:#1a0f32; --card:#1c0f38;
     --pink:#ff3fa4; --cyan:#26e8ff; --purple:#a26bff;
     --text:#f3edff; --muted:#b8a9dd; --line:rgba(243,237,255,0.12);
-    --card:#1c0f38;
-    --ml-yellow:#ffe600;
-    --green:#52e29d;
-    --green-dark:#10251c;
+    --ml-yellow:#ffe600; --green:#52e29d;
   }
-  *{box-sizing:border-box;}
-  html,body{height:100%;}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
   body{
-    margin:0;
     background:
-      radial-gradient(600px 300px at 15% -10%, rgba(255,63,164,0.25), transparent 60%),
-      radial-gradient(600px 300px at 100% 0%, rgba(38,232,255,0.18), transparent 60%),
+      radial-gradient(700px 320px at 10% -10%, rgba(255,63,164,.22), transparent 55%),
+      radial-gradient(600px 280px at 100% 0%, rgba(38,232,255,.14), transparent 55%),
       var(--bg);
     color:var(--text);
     font-family:'Manrope',sans-serif;
-    padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:env(safe-area-inset-bottom,0px);
+    padding-top:env(safe-area-inset-top,0);
+    padding-bottom:env(safe-area-inset-bottom,0);
   }
-  .wrap{max-width:760px; margin:0 auto; padding:28px 18px 60px;}
   .grid-line{
-    position:fixed; inset:0; pointer-events:none; z-index:0;
+    position:fixed;inset:0;pointer-events:none;z-index:0;
     background-image:
       linear-gradient(var(--line) 1px, transparent 1px),
       linear-gradient(90deg, var(--line) 1px, transparent 1px);
     background-size:44px 44px;
-    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0.5), transparent 70%);
-    mask-image:linear-gradient(to bottom, rgba(0,0,0,0.5), transparent 70%);
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.45), transparent 70%);
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.45), transparent 70%);
   }
-  .content{position:relative; z-index:1;}
+  .wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:24px 16px 56px}
 
-  header{text-align:left; margin-bottom:18px;}
-  .eyebrow{font-family:'Space Mono',monospace; font-size:12px; color:var(--cyan); margin-bottom:8px; letter-spacing:.04em;}
+  /* header */
+  .eyebrow{font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:.06em;margin:0 0 8px}
   h1{
-    font-family:'Audiowide',sans-serif; font-weight:400;
-    font-size:clamp(22px,5vw,32px); line-height:1.2; margin:0 0 8px;
-    color:var(--text);
-    text-shadow:0 0 18px rgba(255,63,164,0.45);
+    font-family:'Audiowide',sans-serif;font-weight:400;
+    font-size:clamp(22px,5vw,30px);line-height:1.2;margin:0 0 8px;
+    text-shadow:0 0 16px rgba(255,63,164,.4);
   }
-  .lede{color:var(--muted); font-size:14.5px; max-width:56ch; margin:0;}
-  .lede b{color:var(--text);}
+  .lede{color:var(--muted);font-size:14px;margin:0 0 20px;max-width:48ch}
 
-  /* ---- Player card ---- */
+  /* radio card — compact */
   .radio-card{
-    margin:18px 0 22px;
-    padding:20px;
-    border:1px solid rgba(104,83,148,.55);
-    border-radius:20px;
-    background:linear-gradient(145deg,#201539 0%,#151a2c 55%,#111b27 100%);
-    box-shadow:0 18px 50px rgba(0,0,0,.35);
+    background:linear-gradient(155deg,#201539,#141828 60%,#101820);
+    border:1px solid rgba(104,83,148,.5);
+    border-radius:18px;padding:18px;
+    box-shadow:0 16px 40px rgba(0,0,0,.35);
+    margin-bottom:22px;
   }
-  .radio-head{
-    display:flex; align-items:flex-start; justify-content:space-between;
-    gap:12px; flex-wrap:wrap; margin-bottom:14px;
+  .radio-top{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin-bottom:14px;
   }
-  .radio-head h2{margin:4px 0 0; color:#fff; font-size:clamp(20px,4.5vw,24px); font-weight:800;}
-  .radio-status{
-    display:inline-flex; align-items:center; gap:6px;
-    font-family:'Space Mono',monospace; font-size:12px; font-weight:700;
-    padding:6px 10px; border-radius:999px;
-    background:rgba(100,228,165,.12); color:#64e4a5;
-    border:1px solid rgba(100,228,165,.25);
+  .radio-brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .radio-icon{
+    width:48px;height:48px;border-radius:12px;flex-shrink:0;
+    background:#282044;display:grid;place-items:center;font-size:22px;
   }
-  .radio-status.off{
-    background:rgba(255,120,120,.1); color:#ff9b9b;
+  .radio-brand h2{margin:0;font-size:18px;font-weight:800}
+  .radio-brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .badge{
+    font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
+    padding:5px 10px;border-radius:999px;
+    background:rgba(100,228,165,.12);color:#64e4a5;
+    border:1px solid rgba(100,228,165,.28);
+  }
+  .badge.off{
+    background:rgba(255,120,120,.1);color:#ff9b9b;
     border-color:rgba(255,120,120,.25);
   }
+  .meta-row{
+    display:flex;gap:14px;flex-wrap:wrap;
+    font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);
+    margin-bottom:12px;
+  }
+  .meta-row span b{color:var(--text);font-weight:700}
 
-  .now-playing{
-    display:flex; align-items:center; gap:14px;
-    padding:14px; background:#0e1020; border-radius:14px;
-    border:1px solid rgba(60,54,85,.6); margin-bottom:14px;
+  .player-box{
+    border-radius:12px;overflow:hidden;
+    border:1px solid rgba(60,54,85,.55);
+    background:#0e1020;height:200px;
   }
-  .cover-wrap{
-    flex-shrink:0; width:72px; height:72px; border-radius:12px;
-    overflow:hidden; background:#282044; position:relative;
+  .player-box iframe{width:100%;height:200px;border:0;display:block;background:#0e1020}
+
+  .how-to{
+    margin-top:12px;padding:12px 14px;border-radius:12px;
+    background:rgba(38,232,255,.08);border:1px solid rgba(38,232,255,.18);
+    font-size:13.5px;line-height:1.45;color:#d6f7ff;
   }
-  .cover-wrap img{
-    width:100%; height:100%; object-fit:cover; display:block;
-  }
-  .cover-wrap .fallback{
-    position:absolute; inset:0; display:grid; place-items:center;
-    font-size:28px; background:#282044;
-  }
-  .np-meta{min-width:0; flex:1;}
-  .np-meta small{
-    display:block; color:#83e3bf; font-size:11px;
-    letter-spacing:.08em; font-family:'Space Mono',monospace; margin-bottom:4px;
-  }
-  .np-meta strong{
-    display:block; font-size:clamp(15px,3.5vw,17px); line-height:1.3;
-    overflow-wrap:anywhere;
-  }
-  .np-requester{
-    display:block; color:#c6bbd7; font-size:13px; margin-top:6px;
-  }
-  .np-requester[hidden]{display:none;}
-  .np-listeners{
-    font-family:'Space Mono',monospace; font-size:12px;
-    color:var(--muted); margin-top:6px;
+  .how-to strong{color:#fff}
+  .how-to ol{margin:8px 0 0;padding-left:18px}
+  .how-to li{margin:4px 0}
+
+  .note-live{
+    margin-top:10px;font-size:12.5px;color:#c9bdd8;line-height:1.4;
   }
 
-  .player-bar{
-    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-    padding:12px 14px; background:#0e1020; border-radius:14px;
-    border:1px solid rgba(60,54,85,.6);
-  }
-  .play-btn{
-    flex-shrink:0; width:52px; height:52px; border:0; border-radius:50%;
-    background:linear-gradient(135deg, var(--green), #3bcf88);
-    color:var(--green-dark); font-size:20px; font-weight:800;
-    cursor:pointer; display:grid; place-items:center;
-    box-shadow:0 6px 18px rgba(82,226,157,.25);
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .play-btn:hover{transform:scale(1.04); box-shadow:0 8px 22px rgba(82,226,157,.35);}
-  .play-btn:active{transform:scale(.97);}
-  .play-btn.playing{background:linear-gradient(135deg, var(--pink), var(--purple)); color:#fff;}
-  .vol-wrap{flex:1; min-width:120px; display:flex; align-items:center; gap:10px;}
-  .vol-wrap input[type=range]{
-    flex:1; accent-color:var(--green); height:6px; cursor:pointer;
-  }
-  .vol-label{font-size:12px; color:var(--muted); font-family:'Space Mono',monospace; min-width:3ch;}
-  .player-state{
-    font-size:12px; color:var(--muted); width:100%;
-    font-family:'Space Mono',monospace; margin-top:2px;
-  }
-  audio{display:none;}
+  /* section */
+  .section-title{font-size:clamp(17px,4vw,20px);margin:8px 0 4px}
+  .section-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
 
-  .live-note{
-    margin:12px 0 0; font-size:13px; color:#b8abc9; line-height:1.45;
-    padding:10px 12px; background:rgba(51,42,17,.45); border-radius:10px;
-    border:1px solid rgba(255,231,163,.15); color:#ffe7a3;
-  }
-
-  h2.section-title{
-    font-size:clamp(18px,4vw,22px); margin:28px 0 6px; color:var(--text);
-  }
-
-  /* ads */
-  .top-widgets{display:grid; grid-template-columns:1fr; gap:16px; margin:18px 0;}
-  .widget-box{
-    background:var(--card); border:1px solid var(--line);
-    border-radius:14px; padding:18px; display:flex; flex-direction:column; justify-content:center;
-    min-width:0;
-  }
+  /* ads compact */
   .ad-box{
     background:linear-gradient(135deg,#1c0f38,#2a154f);
-    border:1px solid var(--ml-yellow); position:relative; overflow:hidden;
+    border:1px solid var(--ml-yellow);border-radius:14px;padding:14px 16px;
+    margin-bottom:18px;
   }
   .ad-tag{
-    background:var(--ml-yellow); color:#111; font-size:10px;
-    font-weight:800; padding:2px 6px; border-radius:4px;
-    display:inline-block; margin-bottom:6px; text-transform:uppercase; width:fit-content;
+    background:var(--ml-yellow);color:#111;font-size:10px;font-weight:800;
+    padding:2px 6px;border-radius:4px;display:inline-block;margin-bottom:6px;
+    text-transform:uppercase;
   }
-  .ad-name{font-weight:700; font-size:14px; color:var(--text); margin-bottom:8px; line-height:1.3; min-height:3.9em; overflow-wrap:anywhere;}
+  .ad-name{font-weight:700;font-size:13.5px;margin-bottom:8px;line-height:1.3;min-height:2.6em;overflow-wrap:anywhere}
   .ad-btn{
-    display:inline-block; background:var(--ml-yellow); color:#111;
-    padding:8px 14px; border-radius:8px; font-weight:800;
-    font-size:12px; text-decoration:none; text-align:center; transition:all .2s ease;
+    display:inline-block;background:var(--ml-yellow);color:#111;
+    padding:7px 12px;border-radius:8px;font-weight:800;font-size:12px;
+    text-decoration:none;
   }
-  .ad-btn:hover{background:#ffd000; transform:translateY(-1px);}
-  .ad-controls{display:flex; align-items:center; justify-content:center; gap:12px; margin-top:12px;}
+  .ad-controls{display:flex;align-items:center;gap:10px;margin-top:10px}
   .ad-controls button{
-    border:1px solid var(--line); border-radius:6px; background:var(--bg2);
-    color:var(--text); padding:6px 10px; cursor:pointer; min-height:32px;
+    border:1px solid var(--line);border-radius:6px;background:var(--bg2);
+    color:var(--text);padding:5px 10px;cursor:pointer;min-height:30px;
   }
-  #ad-count{color:var(--muted); font-family:'Space Mono',monospace; font-size:11px;}
+  #ad-count{color:var(--muted);font-family:'Space Mono',monospace;font-size:11px}
 
   /* search */
-  .search-box{margin:20px 0 10px; position:sticky; top:12px; z-index:5;}
-  .search-wrap{position:relative;}
+  .search-box{position:sticky;top:10px;z-index:5;margin:0 0 10px}
+  .search-wrap{position:relative}
   .search-wrap input{
-    width:100%; padding:16px 48px 16px 18px; border-radius:12px;
-    border:1px solid var(--line); background:var(--card); color:var(--text);
-    font-size:16px; font-family:'Manrope',sans-serif;
-    box-shadow:0 10px 30px -12px rgba(0,0,0,.6);
+    width:100%;padding:14px 44px 14px 16px;border-radius:12px;
+    border:1px solid var(--line);background:var(--card);color:var(--text);
+    font-size:16px;font-family:'Manrope',sans-serif;
+    box-shadow:0 8px 24px -10px rgba(0,0,0,.5);
   }
-  .search-wrap input::placeholder{color:var(--muted);}
-  .search-wrap input:focus{outline:2px solid var(--pink); outline-offset:2px;}
+  .search-wrap input:focus{outline:2px solid var(--pink);outline-offset:2px}
+  .search-wrap input::placeholder{color:var(--muted)}
   .clear-btn{
-    position:absolute; right:8px; top:50%; transform:translateY(-50%);
-    width:36px; height:36px; border:none; border-radius:8px;
-    background:var(--bg2); color:var(--muted); font-size:18px; cursor:pointer; display:none;
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;border:none;border-radius:8px;
+    background:var(--bg2);color:var(--muted);font-size:18px;cursor:pointer;display:none;
   }
-  .clear-btn.show{display:block;}
-  .clear-btn:hover{color:var(--text); background:var(--purple);}
-  .search-hint{
-    font-family:'Space Mono',monospace; font-size:11px; color:var(--muted);
-    margin:6px 2px 0;
-  }
+  .clear-btn.show{display:block}
+  .search-hint{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin:6px 2px 0}
 
   .alphabet-bar{
-    display:flex; flex-wrap:wrap; gap:4px; margin-bottom:16px;
-    background:var(--card); border:1px solid var(--line);
-    padding:10px; border-radius:12px;
+    display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;
+    background:var(--card);border:1px solid var(--line);padding:10px;border-radius:12px;
   }
   .alpha-btn{
-    background:var(--bg2); border:1px solid var(--line); color:var(--muted);
-    font-family:'Space Mono',monospace; font-size:11px; font-weight:700;
-    padding:6px 10px; border-radius:6px; cursor:pointer; transition:all .15s ease;
+    background:var(--bg2);border:1px solid var(--line);color:var(--muted);
+    font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
+    padding:6px 9px;border-radius:6px;cursor:pointer;
   }
-  .alpha-btn:hover{background:var(--purple); color:var(--text); border-color:var(--purple);}
-  .alpha-btn.active{background:var(--pink); color:var(--bg); border-color:var(--pink);}
-  .alpha-btn.new-btn{color:var(--pink); border-color:rgba(255,63,164,.35);}
-  .alpha-btn.new-btn.active{color:var(--bg);}
-  .alpha-btn:disabled{opacity:.3; cursor:default; background:transparent;}
-  .alpha-btn:disabled:hover{background:transparent; color:var(--muted); border-color:var(--line);}
-  .alpha-btn .n{font-size:10px; opacity:.85; margin-left:4px;}
-  .filter-note{font-family:'Space Mono',monospace; font-size:11px; color:var(--cyan); margin:-6px 2px 10px; min-height:14px;}
-  .count{font-family:'Space Mono',monospace; font-size:12px; color:var(--muted); margin:14px 2px 16px;}
+  .alpha-btn:hover{background:var(--purple);color:var(--text);border-color:var(--purple)}
+  .alpha-btn.active{background:var(--pink);color:var(--bg);border-color:var(--pink)}
+  .alpha-btn.new-btn{color:var(--pink);border-color:rgba(255,63,164,.35)}
+  .alpha-btn.new-btn.active{color:var(--bg)}
+  .alpha-btn:disabled{opacity:.3;cursor:default;background:transparent}
+  .alpha-btn .n{font-size:10px;opacity:.85;margin-left:3px}
+  .filter-note{font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);min-height:14px;margin:0 2px 8px}
+  .count{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);margin:0 2px 12px}
 
-  .list{display:flex; flex-direction:column; gap:10px;}
+  .list{display:flex;flex-direction:column;gap:9px}
   .row{
-    background:var(--card); border:1px solid var(--line); border-radius:12px;
-    padding:14px 16px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
   }
-  .row .info{min-width:0; margin-bottom:12px;}
-  .row .artist{font-family:'Space Mono',monospace; font-size:11.5px; color:var(--cyan); margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .row .song{font-weight:700; font-size:15px; color:var(--text); overflow-wrap:anywhere; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
-  .row .song mark, .row .artist mark{background:rgba(255,63,164,.35); color:inherit; border-radius:3px; padding:0 1px;}
-  .row .artist mark{background:rgba(38,232,255,.25);}
+  .row .artist{font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);margin-bottom:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .song{font-weight:700;font-size:14.5px;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .row .song mark,.row .artist mark{background:rgba(255,63,164,.35);color:inherit;border-radius:3px;padding:0 1px}
+  .row .artist mark{background:rgba(38,232,255,.25)}
   .new-badge{
-    background:var(--pink); color:#fff; font-size:10px;
-    font-family:'Space Mono',monospace; font-weight:700;
-    padding:2px 6px; border-radius:4px; text-transform:uppercase;
+    background:var(--pink);color:#fff;font-size:10px;font-family:'Space Mono',monospace;
+    font-weight:700;padding:2px 6px;border-radius:4px;text-transform:uppercase;
   }
   .cmd-row{
-    display:flex; align-items:center; gap:10px;
-    background:var(--bg2); border:1px solid var(--line); border-radius:9px;
-    padding:8px 8px 8px 14px;
+    display:flex;align-items:center;gap:8px;
+    background:var(--bg2);border:1px solid var(--line);border-radius:9px;
+    padding:7px 7px 7px 12px;
   }
   .cmd-text{
-    flex:1; min-width:0; font-family:'Space Mono',monospace; font-size:13px;
-    color:var(--text); white-space:nowrap; overflow-x:auto; scrollbar-width:none;
+    flex:1;min-width:0;font-family:'Space Mono',monospace;font-size:12.5px;
+    color:var(--text);white-space:nowrap;overflow-x:auto;scrollbar-width:none;
   }
-  .cmd-text::-webkit-scrollbar{display:none;}
+  .cmd-text::-webkit-scrollbar{display:none}
   .copy-btn{
-    flex-shrink:0; display:flex; align-items:center; gap:8px;
-    background:linear-gradient(135deg, var(--pink), var(--purple));
-    color:#150a28; border:none; padding:10px 14px; border-radius:7px;
-    font-family:'Space Mono',monospace; font-size:12.5px; font-weight:700;
-    cursor:pointer; white-space:nowrap;
+    flex-shrink:0;background:linear-gradient(135deg,var(--pink),var(--purple));
+    color:#150a28;border:none;padding:9px 12px;border-radius:7px;
+    font-family:'Space Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;
   }
-  .copy-btn:active{transform:scale(0.97);}
-  .copy-btn.copied{background:linear-gradient(135deg, var(--cyan), #7dfcd0);}
-
-  .empty{color:var(--muted); text-align:center; padding:40px 0; font-size:14px;}
-  .empty small{display:block; margin-top:6px; color:var(--muted); opacity:.8;}
-  .row-footer{margin-top:40px; color:var(--muted); font-size:12.5px; text-align:center; border-top:1px solid var(--line); padding-top:18px;}
-  :focus-visible{outline:2px solid var(--pink); outline-offset:2px;}
-
-
-    .player-embed-wrap{
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    border-radius:14px;
-    overflow:hidden; /* sem barra de rolagem */
-    border:1px solid rgba(60,54,85,.6);
-    background:#0e1020;
-    padding:0;
-    height:200px;
-  }
-  .player-embed-wrap iframe{
-    width:100%;
-    max-width:100%;
-    height:200px;
-    border:0;
-    display:block;
-    margin:0 auto;
-    background:#0e1020;
-    border-radius:12px;
-  }
-  .player-hint{
-    margin:10px 0 0;
-    font-size:12px;
-    color:var(--muted);
-    font-family:'Space Mono',monospace;
-    text-align:center;
-  }
-
+  .copy-btn.copied{background:linear-gradient(135deg,var(--cyan),#7dfcd0)}
+  .empty{color:var(--muted);text-align:center;padding:36px 0;font-size:14px}
+  .empty small{display:block;margin-top:6px;opacity:.8}
+  .row-footer{margin-top:32px;color:var(--muted);font-size:12px;text-align:center;
+    border-top:1px solid var(--line);padding-top:16px}
+  :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 
   @media (max-width:640px){
-    .player-embed-wrap{height:230px;}
-    .player-embed-wrap iframe{height:230px;}
+    .player-box,.player-box iframe{height:220px}
   }
   @media (max-width:420px){
-    .alpha-btn{padding:6px 8px;}
-    .cover-wrap{width:60px; height:60px;}
-    .play-btn{width:48px; height:48px;}
-    .radio-card{padding:14px;}
-    .player-embed-wrap{height:250px;}
-    .player-embed-wrap iframe{height:250px;}
+    .radio-card{padding:14px}
+    .player-box,.player-box iframe{height:240px}
+    .alpha-btn{padding:6px 7px}
   }
 </style>
 </head>
 <body>
 <div class="grid-line"></div>
-<div class="wrap content">
+<div class="wrap">
+
   <header>
-    <div class="eyebrow">RÁDIO DA LIVE</div>
+    <p class="eyebrow">RÁDIO DA LIVE</p>
     <h1>Ouça junto. Peça sua música.</h1>
-    <p class="lede">Acompanhe a rádio enquanto assiste à live e escolha o que quer ouvir a seguir.</p>
+    <p class="lede">Dê play na rádio, volte para a live e deixe esta aba aberta.</p>
   </header>
 
   <section class="radio-card" aria-label="Player da Rádio da Live">
-    <div class="radio-head">
-      <div>
-        <span class="eyebrow">SINTONIZADO NA LIVE</span>
-        <h2>Rádio da Live</h2>
+    <div class="radio-top">
+      <div class="radio-brand">
+        <div class="radio-icon" aria-hidden="true">📻</div>
+        <div>
+          <h2>Rádio da Live</h2>
+          <small id="radio-ouvintes">Ouvintes: …</small>
+        </div>
       </div>
-      <span class="radio-status" id="radio-situacao">● Verificando…</span>
+      <span class="badge" id="radio-situacao">● …</span>
     </div>
 
-    <div class="now-playing">
-      <div class="cover-wrap">
-        <img id="radio-cover" alt="" hidden>
-        <div class="fallback" id="radio-cover-fallback" aria-hidden="true">📻</div>
-      </div>
-      <div class="np-meta">
-        <small>TOCANDO AGORA</small>
-        <strong id="radio-faixa">Consultando a rádio…</strong>
-        <span class="np-requester" id="radio-pedido" hidden></span>
-        <div class="np-listeners" id="radio-ouvintes">Ouvintes: consultando…</div>
-      </div>
-    </div>
+    <p class="meta-row">
+      <span><b>Nome da música:</b> aparece na live</span>
+    </p>
 
-    <div class="player-embed-wrap" aria-label="Player de áudio">
+    <div class="player-box">
       <iframe
         id="casterPlayer"
         title="Player Rádio da Live"
@@ -349,112 +248,87 @@
         referrerpolicy="no-referrer-when-downgrade"
       ></iframe>
     </div>
-    <p class="player-hint">Clique em ▶ no player acima para ouvir. O volume fica nos controles do player.</p>
 
-    <p class="live-note">🎧 <strong>Continue assistindo à live!</strong> No computador, deixe esta aba aberta em segundo plano. No celular, o navegador pode pausar o áudio ao trocar de aba — use tela dividida ou Picture-in-Picture da live, se tiver.</p>
+    <div class="how-to">
+      <strong>Como ouvir junto com a live</strong>
+      <ol>
+        <li>Clique em <strong>PLAY</strong> no player acima</li>
+        <li>Volte para a <strong>aba da live</strong></li>
+        <li>Deixe <strong>esta aba aberta</strong> em segundo plano</li>
+      </ol>
+    </div>
+    <p class="note-live">No celular o navegador pode pausar o áudio ao trocar de aba. No Android, tela dividida ajuda. No PC funciona melhor.</p>
   </section>
 
-  <h2 class="section-title">Escolha a próxima música</h2>
-  <p class="lede">Pesquise, copie o comando e cole no chat da live.</p>
+  <h2 class="section-title">Peça a próxima música</h2>
+  <p class="section-sub">Busque, copie o comando e cole no chat da live.</p>
 
-  <div class="top-widgets">
-    <div class="widget-box ad-box" id="ad-carousel" role="region" aria-roledescription="carrossel" aria-label="Las Indica: produtos do Mercado Livre">
-      <span class="ad-tag">Las Indica 🛒</span>
-      <div class="ad-name" id="ad-name">Kit 2 Controles Sem Fio para PS2 — Crowley</div>
-      <a id="ad-link" href="https://meli.la/1UWTxKh" target="_blank" rel="sponsored noopener" class="ad-btn">Ver Oferta no Mercado Livre 🔗</a>
-      <div class="ad-controls">
-        <button type="button" id="ad-prev" aria-label="Produto anterior">‹</button>
-        <span id="ad-count">1 / 7</span>
-        <button type="button" id="ad-next" aria-label="Próximo produto">›</button>
-        <button type="button" id="ad-pause" aria-pressed="false">Pausar</button>
-      </div>
+  <div class="ad-box" id="ad-carousel" role="region" aria-label="Las Indica">
+    <span class="ad-tag">Las Indica 🛒</span>
+    <div class="ad-name" id="ad-name">Kit 2 Controles Sem Fio para PS2 — Crowley</div>
+    <a id="ad-link" href="https://meli.la/1UWTxKh" target="_blank" rel="sponsored noopener" class="ad-btn">Ver oferta no Mercado Livre</a>
+    <div class="ad-controls">
+      <button type="button" id="ad-prev" aria-label="Anterior">‹</button>
+      <span id="ad-count">1 / 7</span>
+      <button type="button" id="ad-next" aria-label="Próximo">›</button>
+      <button type="button" id="ad-pause" aria-pressed="false">Pausar</button>
     </div>
   </div>
 
   <div class="search-box">
     <div class="search-wrap">
-      <label for="search" class="visually-hidden" style="position:absolute;left:-9999px">Buscar música ou artista</label>
-      <input id="search" type="search" placeholder="Buscar música ou artista..." autocomplete="off" enterkeyhint="search">
-      <button type="button" class="clear-btn" id="clear" aria-label="Limpar busca">×</button>
+      <label for="search" style="position:absolute;left:-9999px">Buscar música ou artista</label>
+      <input id="search" type="search" placeholder="Buscar música ou artista…" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="clear-btn" id="clear" aria-label="Limpar">×</button>
     </div>
-    <div class="search-hint">dica: pode digitar sem acento e em qualquer ordem · a busca procura em todas as músicas</div>
+    <div class="search-hint">pode digitar sem acento · busca em todas as músicas</div>
   </div>
 
-  <div class="alphabet-bar" id="alphabetBar" role="group" aria-label="Filtrar músicas">
+  <div class="alphabet-bar" id="alphabetBar" role="group" aria-label="Filtrar">
     <button type="button" class="alpha-btn new-btn" data-letter="NEW" aria-pressed="false">🔥 Novidades</button>
     <button type="button" class="alpha-btn active" data-letter="ALL" aria-pressed="true">Todas</button>
   </div>
   <div class="filter-note" id="filterNote" aria-live="polite"></div>
   <div class="count" id="count"></div>
   <div class="list" id="list"></div>
-  <div class="empty" id="empty" style="display:none;">
+  <div class="empty" id="empty" style="display:none">
     Nenhuma música encontrada.
-    <small>Tente digitar só uma parte do nome, sem acento.</small>
+    <small>Tente só uma parte do nome, sem acento.</small>
   </div>
-  <footer class="row-footer" id="footer-count">músicas · toque em copiar e cole no chat</footer>
+  <footer class="row-footer" id="footer-count">músicas · copiar e colar no chat</footer>
 </div>
 
 <script>
-/* ========== STATUS DA RÁDIO (API existente) ========== */
-async function atualizarRadioPreview(){
-  try {
+/* Status leve — sem título da faixa (fica na live) */
+async function atualizarStatus(){
+  try{
     const endpoint = location.protocol === 'file:'
       ? 'https://central-fala-ai.vercel.app/api/radio-status'
       : '/api/radio-status';
-    const r = await fetch(endpoint, {cache:'no-store'});
-    if(!r.ok) throw new Error('indisponível');
+    const r = await fetch(endpoint,{cache:'no-store'});
+    if(!r.ok) throw new Error('fail');
     const d = await r.json();
-
-    const situacao = document.getElementById('radio-situacao');
+    const st = document.getElementById('radio-situacao');
     if(d.online){
-      situacao.textContent = '● AO VIVO';
-      situacao.classList.remove('off');
-    } else {
-      situacao.textContent = '● Rádio indisponível';
-      situacao.classList.add('off');
+      st.textContent = '● AO VIVO';
+      st.classList.remove('off');
+    }else{
+      st.textContent = '● OFF';
+      st.classList.add('off');
     }
-
-    document.getElementById('radio-faixa').textContent = d.title || 'Rádio da Live';
-
-    const pedido = document.getElementById('radio-pedido');
-    const nome = typeof d.requester === 'string' ? d.requester.trim().slice(0,80) : '';
-    pedido.hidden = !nome;
-    pedido.textContent = nome ? ('Pedido por: ' + nome) : '';
-
     document.getElementById('radio-ouvintes').textContent =
       Number.isFinite(Number(d.listeners))
         ? (Number(d.listeners) + ' ouvindo agora')
-        : 'Ouvintes indisponíveis';
-
-    const coverImg = document.getElementById('radio-cover');
-    const fallback = document.getElementById('radio-cover-fallback');
-    const cover = typeof d.cover === 'string' ? d.cover.trim() : '';
-    if(cover && (cover.startsWith('data:image/') || cover.startsWith('http'))){
-      coverImg.src = cover;
-      coverImg.alt = d.title || 'Capa da faixa';
-      coverImg.hidden = false;
-      fallback.style.display = 'none';
-      coverImg.onerror = () => {
-        coverImg.hidden = true;
-        fallback.style.display = 'grid';
-      };
-    } else {
-      coverImg.hidden = true;
-      coverImg.removeAttribute('src');
-      fallback.style.display = 'grid';
-    }
-  } catch (_) {
-    document.getElementById('radio-faixa').textContent = 'Rádio da Live';
-    document.getElementById('radio-situacao').textContent = '● Status indisponível';
+        : 'Ouvintes —';
+  }catch(_){
+    document.getElementById('radio-situacao').textContent = '● —';
     document.getElementById('radio-situacao').classList.add('off');
-    document.getElementById('radio-ouvintes').textContent = 'Ouvintes indisponíveis nesta prévia';
-    document.getElementById('radio-pedido').hidden = true;
+    document.getElementById('radio-ouvintes').textContent = 'Ouvintes —';
   }
 }
-atualizarRadioPreview();
-setInterval(atualizarRadioPreview, 20000);
+atualizarStatus();
+setInterval(atualizarStatus, 25000);
 
-/* ========== ADS + PLAYLIST (preservados) ========== */
 const ADS = [
   { "nome": "Kit 2 Controles Sem Fio para PS2 — Crowley", "url": "https://meli.la/1UWTxKh" },
   { "nome": "Controle Compatível com PS3 Premium + Cabo — Preto", "url": "https://meli.la/11jCoZu" },
@@ -768,10 +642,19 @@ const SONGS = [
 
 
 const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const letraDe = s => { const c = norm(s).replace(/^[^a-z0-9]+/, '').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
+const letraDe = s => {
+  const c = norm(s).replace(/^[^a-z0-9]+/, '').charAt(0).toUpperCase();
+  return /[A-Z]/.test(c) ? c : '#';
+};
 
-SONGS.forEach(s => { s._busca = norm(s.artista + ' ' + s.musica); s._letra = letraDe(s.artista); });
-SONGS.sort((a, b) => a.artista.localeCompare(b.artista, 'pt', {sensitivity: 'base'}) || a.musica.localeCompare(b.musica, 'pt', {sensitivity: 'base'}));
+SONGS.forEach(s => {
+  s._busca = norm(s.artista + ' ' + s.musica);
+  s._letra = letraDe(s.artista);
+});
+SONGS.sort((a, b) =>
+  a.artista.localeCompare(b.artista, 'pt', {sensitivity: 'base'}) ||
+  a.musica.localeCompare(b.musica, 'pt', {sensitivity: 'base'})
+);
 
 let currentLetter = 'ALL';
 let palavras = [];
@@ -858,26 +741,25 @@ function renderSongs() {
     return true;
   });
 
-  if (buscando && currentLetter !== 'ALL') filterNote.textContent = 'buscando em todas as músicas (filtro de letra ignorado)';
-  else filterNote.textContent = '';
+  filterNote.textContent = (buscando && currentLetter !== 'ALL')
+    ? 'buscando em todas as músicas (filtro de letra ignorado)'
+    : '';
 
   countContainer.textContent = 'Exibindo ' + filtered.length + ' de ' + SONGS.length + ' músicas';
-  footerCount.textContent = SONGS.length + ' músicas no total · toque em copiar e cole no chat';
+  footerCount.textContent = SONGS.length + ' músicas · copiar e colar no chat';
 
   const frag = document.createDocumentFragment();
   filtered.forEach(song => {
     const row = document.createElement('div');
     row.className = 'row';
     row.innerHTML =
-      '<div class="info">' +
-        '<div class="artist">' + destacar(song.artista) + '</div>' +
-        '<div class="song"><span>' + destacar(song.musica) + '</span>' +
-          (song.isNew ? '<span class="new-badge">Nova</span>' : '') +
-        '</div>' +
+      '<div class="artist">' + destacar(song.artista) + '</div>' +
+      '<div class="song"><span>' + destacar(song.musica) + '</span>' +
+        (song.isNew ? '<span class="new-badge">Nova</span>' : '') +
       '</div>' +
       '<div class="cmd-row">' +
         '<div class="cmd-text">' + escapar(song.comando) + '</div>' +
-        '<button class="copy-btn" type="button" aria-label="Copiar comando de ' + escapar(song.musica) + '">Copiar</button>' +
+        '<button class="copy-btn" type="button" aria-label="Copiar ' + escapar(song.musica) + '">Copiar</button>' +
       '</div>';
     row.querySelector('.copy-btn').addEventListener('click', e => copyCommand(e.currentTarget, song.comando));
     frag.appendChild(row);
@@ -898,12 +780,12 @@ function copiarTexto(texto) {
 }
 function copyCommand(button, text) {
   copiarTexto(text).then(() => {
-    button.textContent = 'Copiado! ✓';
+    button.textContent = 'Copiado!';
     button.classList.add('copied');
   }).catch(() => {
     button.textContent = 'Copie manual';
   }).finally(() => {
-    setTimeout(() => { button.textContent = 'Copiar'; button.classList.remove('copied'); }, 1500);
+    setTimeout(() => { button.textContent = 'Copiar'; button.classList.remove('copied'); }, 1400);
   });
 }
 
