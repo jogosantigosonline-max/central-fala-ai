@@ -35,103 +35,80 @@
     mask-image:linear-gradient(to bottom, rgba(0,0,0,.45), transparent 70%);
     -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.45), transparent 70%);
   }
-  .wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:24px 16px 56px}
+  .wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:20px 16px 64px}
 
-  /* header */
-  .eyebrow{font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:.06em;margin:0 0 8px}
+  /* topo */
+  .eyebrow{font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:.06em;margin:0 0 6px}
   h1{
     font-family:'Audiowide',sans-serif;font-weight:400;
-    font-size:clamp(22px,5vw,30px);line-height:1.2;margin:0 0 8px;
+    font-size:clamp(21px,5vw,28px);line-height:1.2;margin:0 0 6px;
     text-shadow:0 0 16px rgba(255,63,164,.4);
   }
-  .lede{color:var(--muted);font-size:14px;margin:0 0 20px;max-width:48ch}
+  .lede{color:var(--muted);font-size:14px;margin:0 0 14px;max-width:52ch}
 
-  /* radio card — compact */
+  /* rádio */
   .radio-card{
     background:linear-gradient(155deg,#201539,#141828 60%,#101820);
     border:1px solid rgba(104,83,148,.5);
-    border-radius:18px;padding:18px;
+    border-radius:18px;padding:14px 16px;
     box-shadow:0 16px 40px rgba(0,0,0,.35);
-    margin-bottom:22px;
+    margin-bottom:12px;
   }
-  .radio-top{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-    margin-bottom:14px;
-  }
+  .radio-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
   .radio-brand{display:flex;align-items:center;gap:12px;min-width:0}
-  .radio-icon{
-    width:48px;height:48px;border-radius:12px;flex-shrink:0;
-    background:#282044;display:grid;place-items:center;font-size:22px;
-  }
-  .radio-brand h2{margin:0;font-size:18px;font-weight:800}
+  .radio-icon{width:44px;height:44px;border-radius:12px;flex-shrink:0;background:#282044;display:grid;place-items:center;font-size:21px}
+  .radio-brand h2{margin:0;font-size:17px;font-weight:800}
   .radio-brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
   .badge{
     font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
     padding:5px 10px;border-radius:999px;
-    background:rgba(100,228,165,.12);color:#64e4a5;
-    border:1px solid rgba(100,228,165,.28);
+    background:rgba(100,228,165,.12);color:#64e4a5;border:1px solid rgba(100,228,165,.28);
   }
-  .badge.off{
-    background:rgba(255,120,120,.1);color:#ff9b9b;
-    border-color:rgba(255,120,120,.25);
-  }
-  .meta-row{
-    display:flex;gap:14px;flex-wrap:wrap;
-    font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);
-    margin-bottom:12px;
-  }
-  .meta-row span b{color:var(--text);font-weight:700}
-
-  .player-box{
-    border-radius:12px;overflow:hidden;
-    border:1px solid rgba(60,54,85,.55);
-    background:#0e1020;height:200px;
-  }
+  .badge.off{background:rgba(255,120,120,.1);color:#ff9b9b;border-color:rgba(255,120,120,.25)}
+  .player-box{border-radius:12px;overflow:hidden;border:1px solid rgba(60,54,85,.55);background:#0e1020;height:200px}
   .player-box iframe{width:100%;height:200px;border:0;display:block;background:#0e1020}
 
-  .how-to{
-    margin-top:12px;padding:12px 14px;border-radius:12px;
+  details.help{margin-top:10px}
+  details.help summary{
+    cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;
+    padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+    color:var(--text);font-weight:700;font-size:12.5px;
+  }
+  details.help summary::-webkit-details-marker{display:none}
+  details.help[open] summary{border-color:rgba(38,232,255,.5);color:var(--cyan)}
+  .help-body{
+    margin-top:10px;padding:12px 14px;border-radius:12px;
     background:rgba(38,232,255,.08);border:1px solid rgba(38,232,255,.18);
     font-size:13.5px;line-height:1.45;color:#d6f7ff;
   }
-  .how-to strong{color:#fff}
-  .how-to ol{margin:8px 0 0;padding-left:18px}
-  .how-to li{margin:4px 0}
+  .help-body ol{margin:0 0 8px;padding-left:18px}
+  .help-body li{margin:4px 0}
+  .help-body p{margin:0;font-size:12.5px;color:#c9bdd8}
 
-  .note-live{
-    margin-top:10px;font-size:12.5px;color:#c9bdd8;line-height:1.4;
+  /* anúncio: faixa fina, fixa */
+  .ad-strip{
+    display:flex;align-items:center;gap:10px;min-width:0;
+    margin:0 0 20px;padding:8px 12px;border-radius:12px;
+    border:1px solid rgba(255,230,0,.4);background:rgba(255,230,0,.05);
+    color:var(--text);text-decoration:none;
   }
-
-  /* section */
-  .section-title{font-size:clamp(17px,4vw,20px);margin:8px 0 4px}
-  .section-sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
-
-  /* ads compact */
-  .ad-box{
-    background:linear-gradient(135deg,#1c0f38,#2a154f);
-    border:1px solid var(--ml-yellow);border-radius:14px;padding:14px 16px;
-    margin-bottom:18px;
-  }
+  .ad-strip:hover{background:rgba(255,230,0,.1)}
   .ad-tag{
     background:var(--ml-yellow);color:#111;font-size:10px;font-weight:800;
-    padding:2px 6px;border-radius:4px;display:inline-block;margin-bottom:6px;
-    text-transform:uppercase;
+    padding:2px 6px;border-radius:4px;text-transform:uppercase;flex-shrink:0;
   }
-  .ad-name{font-weight:700;font-size:13.5px;margin-bottom:8px;line-height:1.3;min-height:2.6em;overflow-wrap:anywhere}
-  .ad-btn{
-    display:inline-block;background:var(--ml-yellow);color:#111;
-    padding:7px 12px;border-radius:8px;font-weight:800;font-size:12px;
-    text-decoration:none;
-  }
-  .ad-controls{display:flex;align-items:center;gap:10px;margin-top:10px}
-  .ad-controls button{
-    border:1px solid var(--line);border-radius:6px;background:var(--bg2);
-    color:var(--text);padding:5px 10px;cursor:pointer;min-height:30px;
-  }
-  #ad-count{color:var(--muted);font-family:'Space Mono',monospace;font-size:11px}
+  .ad-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:13px}
+  .ad-go{flex-shrink:0;color:var(--ml-yellow);font-weight:800;font-size:12px}
 
-  /* search */
-  .search-box{position:sticky;top:10px;z-index:5;margin:0 0 10px}
+  /* pedir música */
+  .section-title{font-size:clamp(17px,4vw,20px);margin:0 0 2px}
+  .section-sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .section-sub b{color:var(--text)}
+
+  .search-box{
+    position:sticky;top:0;z-index:5;margin:0 -4px 8px;padding:8px 4px 6px;
+    background:linear-gradient(var(--bg) 75%, rgba(18,8,31,0));
+  }
   .search-wrap{position:relative}
   .search-wrap input{
     width:100%;padding:14px 44px 14px 16px;border-radius:12px;
@@ -147,69 +124,86 @@
     background:var(--bg2);color:var(--muted);font-size:18px;cursor:pointer;display:none;
   }
   .clear-btn.show{display:block}
-  .search-hint{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin:6px 2px 0}
 
-  .alphabet-bar{
-    display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;
-    background:var(--card);border:1px solid var(--line);padding:10px;border-radius:12px;
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .chip{
+    background:var(--card);border:1px solid var(--line);color:var(--muted);
+    font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
+    padding:8px 13px;border-radius:999px;cursor:pointer;
   }
-  .alpha-btn{
-    background:var(--bg2);border:1px solid var(--line);color:var(--muted);
-    font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
-    padding:6px 9px;border-radius:6px;cursor:pointer;
-  }
-  .alpha-btn:hover{background:var(--purple);color:var(--text);border-color:var(--purple)}
-  .alpha-btn.active{background:var(--pink);color:var(--bg);border-color:var(--pink)}
-  .alpha-btn.new-btn{color:var(--pink);border-color:rgba(255,63,164,.35)}
-  .alpha-btn.new-btn.active{color:var(--bg)}
-  .alpha-btn:disabled{opacity:.3;cursor:default;background:transparent}
-  .alpha-btn .n{font-size:10px;opacity:.85;margin-left:3px}
-  .filter-note{font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);min-height:14px;margin:0 2px 8px}
-  .count{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);margin:0 2px 12px}
+  .chip:hover{border-color:var(--purple);color:var(--text)}
+  .chip.active{background:var(--pink);color:var(--bg);border-color:var(--pink)}
+  .chip.new-chip{color:var(--pink);border-color:rgba(255,63,164,.4)}
+  .chip.new-chip.active{color:var(--bg)}
+  .chip .n{opacity:.8;margin-left:4px;font-size:11px}
 
-  .list{display:flex;flex-direction:column;gap:9px}
+  .az-panel{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;
+    padding:10px;margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  }
+  .az-panel[hidden]{display:none}
+  .az-btn{
+    background:var(--bg2);border:1px solid var(--line);color:var(--text);
+    font-family:'Space Mono',monospace;font-size:13px;font-weight:700;
+    padding:9px 0;border-radius:8px;cursor:pointer;
+  }
+  .az-btn:hover{background:var(--purple);border-color:var(--purple)}
+  .az-btn.active{background:var(--pink);color:var(--bg);border-color:var(--pink)}
+  .az-btn:disabled{opacity:.22;cursor:default;background:transparent}
+
+  .filter-note{font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);margin:0 2px 6px}
+  .filter-note:empty{display:none}
+  .count{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);margin:0 2px 10px}
+
+  /* lista compacta */
+  .list{display:flex;flex-direction:column;gap:6px}
   .row{
-    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    display:flex;align-items:center;gap:10px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:9px 10px 9px 14px;
   }
-  .row .artist{font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);margin-bottom:2px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .row .song{font-weight:700;font-size:14.5px;overflow-wrap:anywhere;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-  .row .song mark,.row .artist mark{background:rgba(255,63,164,.35);color:inherit;border-radius:3px;padding:0 1px}
+  .row .info{flex:1;min-width:0}
+  .row .artist{
+    font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);margin-bottom:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .row .song{font-weight:700;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .row mark{background:rgba(255,63,164,.35);color:inherit;border-radius:3px;padding:0 1px}
   .row .artist mark{background:rgba(38,232,255,.25)}
   .new-badge{
-    background:var(--pink);color:#fff;font-size:10px;font-family:'Space Mono',monospace;
-    font-weight:700;padding:2px 6px;border-radius:4px;text-transform:uppercase;
+    background:var(--pink);color:#fff;font-size:9.5px;font-family:'Space Mono',monospace;
+    font-weight:700;padding:2px 5px;border-radius:4px;text-transform:uppercase;
   }
-  .cmd-row{
-    display:flex;align-items:center;gap:8px;
-    background:var(--bg2);border:1px solid var(--line);border-radius:9px;
-    padding:7px 7px 7px 12px;
-  }
-  .cmd-text{
-    flex:1;min-width:0;font-family:'Space Mono',monospace;font-size:12.5px;
-    color:var(--text);white-space:nowrap;overflow-x:auto;scrollbar-width:none;
-  }
-  .cmd-text::-webkit-scrollbar{display:none}
   .copy-btn{
-    flex-shrink:0;background:linear-gradient(135deg,var(--pink),var(--purple));
-    color:#150a28;border:none;padding:9px 12px;border-radius:7px;
+    flex-shrink:0;min-width:86px;background:linear-gradient(135deg,var(--pink),var(--purple));
+    color:#150a28;border:none;padding:11px 12px;border-radius:9px;
     font-family:'Space Mono',monospace;font-size:12px;font-weight:700;cursor:pointer;
   }
+  .copy-btn:active{transform:scale(.97)}
   .copy-btn.copied{background:linear-gradient(135deg,var(--cyan),#7dfcd0)}
+
   .empty{color:var(--muted);text-align:center;padding:36px 0;font-size:14px}
   .empty small{display:block;margin-top:6px;opacity:.8}
-  .row-footer{margin-top:32px;color:var(--muted);font-size:12px;text-align:center;
-    border-top:1px solid var(--line);padding-top:16px}
-  :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+  .row-footer{margin-top:28px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line);padding-top:16px}
 
-  @media (max-width:640px){
-    .player-box,.player-box iframe{height:220px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:50;
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    background:#0d2b24;color:#7dfcd0;border:1px solid rgba(125,252,208,.4);
+    padding:10px 18px;border-radius:999px;font-weight:700;font-size:13.5px;
+    max-width:92vw;text-align:center;transition:opacity .2s, transform .2s;
   }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.err{background:#33121c;color:#ffb3c2;border-color:rgba(255,150,170,.4)}
+
+  :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+  @media (max-width:640px){ .player-box,.player-box iframe{height:220px} }
   @media (max-width:420px){
-    .radio-card{padding:14px}
+    .radio-card{padding:12px 14px}
     .player-box,.player-box iframe{height:240px}
-    .alpha-btn{padding:6px 7px}
+    .copy-btn{min-width:78px;padding:11px 10px}
   }
+  @media (prefers-reduced-motion:reduce){ .toast{transition:none} }
 </style>
 </head>
 <body>
@@ -234,10 +228,6 @@
       <span class="badge" id="radio-situacao">● …</span>
     </div>
 
-    <p class="meta-row">
-      <span><b>Nome da música:</b> aparece na live</span>
-    </p>
-
     <div class="player-box">
       <iframe
         id="casterPlayer"
@@ -249,45 +239,43 @@
       ></iframe>
     </div>
 
-    <div class="how-to">
-      <strong>Como ouvir junto com a live</strong>
-      <ol>
-        <li>Clique em <strong>PLAY</strong> no player acima</li>
-        <li>Volte para a <strong>aba da live</strong></li>
-        <li>Deixe <strong>esta aba aberta</strong> em segundo plano</li>
-      </ol>
-    </div>
-    <p class="note-live">No celular o navegador pode pausar o áudio ao trocar de aba. No Android, tela dividida ajuda. No PC funciona melhor.</p>
+    <details class="help">
+      <summary>❔ Como ouvir junto com a live</summary>
+      <div class="help-body">
+        <ol>
+          <li>Clique em <strong>PLAY</strong> no player acima</li>
+          <li>Volte para a <strong>aba da live</strong></li>
+          <li>Deixe <strong>esta aba aberta</strong> em segundo plano</li>
+        </ol>
+        <p>No celular o navegador pode pausar o áudio ao trocar de aba. No Android, tela dividida ajuda. No PC funciona melhor.</p>
+      </div>
+    </details>
   </section>
 
-  <h2 class="section-title">Peça a próxima música</h2>
-  <p class="section-sub">Busque, copie o comando e cole no chat da live.</p>
-
-  <div class="ad-box" id="ad-carousel" role="region" aria-label="Las Indica">
+  <a class="ad-strip" id="ad-strip" href="#" target="_blank" rel="sponsored noopener">
     <span class="ad-tag">Las Indica 🛒</span>
-    <div class="ad-name" id="ad-name">Kit 2 Controles Sem Fio para PS2 — Crowley</div>
-    <a id="ad-link" href="https://meli.la/1UWTxKh" target="_blank" rel="sponsored noopener" class="ad-btn">Ver oferta no Mercado Livre</a>
-    <div class="ad-controls">
-      <button type="button" id="ad-prev" aria-label="Anterior">‹</button>
-      <span id="ad-count">1 / 7</span>
-      <button type="button" id="ad-next" aria-label="Próximo">›</button>
-      <button type="button" id="ad-pause" aria-pressed="false">Pausar</button>
-    </div>
-  </div>
+    <span class="ad-name" id="ad-name"></span>
+    <span class="ad-go">Ver ›</span>
+  </a>
+
+  <h2 class="section-title">Peça a próxima música</h2>
+  <p class="section-sub"><b>1.</b> Busque · <b>2.</b> Copie · <b>3.</b> Cole no chat da live</p>
 
   <div class="search-box">
     <div class="search-wrap">
       <label for="search" style="position:absolute;left:-9999px">Buscar música ou artista</label>
       <input id="search" type="search" placeholder="Buscar música ou artista…" autocomplete="off" enterkeyhint="search">
-      <button type="button" class="clear-btn" id="clear" aria-label="Limpar">×</button>
+      <button type="button" class="clear-btn" id="clear" aria-label="Limpar busca">×</button>
     </div>
-    <div class="search-hint">pode digitar sem acento · busca em todas as músicas</div>
   </div>
 
-  <div class="alphabet-bar" id="alphabetBar" role="group" aria-label="Filtrar">
-    <button type="button" class="alpha-btn new-btn" data-letter="NEW" aria-pressed="false">🆕 Recém-adicionadas</button>
-    <button type="button" class="alpha-btn active" data-letter="ALL" aria-pressed="true">Todas</button>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar músicas">
+    <button type="button" class="chip new-chip" id="chipNew" aria-pressed="false">🆕 Recém-adicionadas</button>
+    <button type="button" class="chip active" id="chipAll" aria-pressed="true">Todas</button>
+    <button type="button" class="chip" id="azToggle" aria-expanded="false" aria-controls="azPanel">A–Z ▾</button>
   </div>
+  <div class="az-panel" id="azPanel" hidden></div>
+
   <div class="filter-note" id="filterNote" aria-live="polite"></div>
   <div class="count" id="count"></div>
   <div class="list" id="list"></div>
@@ -295,8 +283,10 @@
     Nenhuma música encontrada.
     <small>Tente só uma parte do nome, sem acento.</small>
   </div>
-  <footer class="row-footer" id="footer-count">músicas · copiar e colar no chat</footer>
+  <footer class="row-footer" id="footer-count">músicas</footer>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* Status leve — sem título da faixa (fica na live) */
@@ -338,45 +328,14 @@ const ADS = [
   { "nome": "Miniatura Mega Drive 3 Escala 1:5 — Retrô Sega", "url": "https://meli.la/2Bxi9NE" },
   { "nome": "Console Antigo de Videogame SFC LB — Cinza", "url": "https://meli.la/1H5peLy" }
 ];
-const AD_INTERVAL_MS = 5000;
+
+/* anúncio fixo: escolhe um produto a cada vez que a página abre */
 (() => {
-  const box = document.getElementById('ad-carousel');
-  const name = document.getElementById('ad-name');
-  const link = document.getElementById('ad-link');
-  const count = document.getElementById('ad-count');
-  const pause = document.getElementById('ad-pause');
-  let index = 0, timer, paused = false, hovering = false, focused = false;
-  function show(offset) {
-    index = (index + offset + ADS.length) % ADS.length;
-    name.textContent = ADS[index].nome;
-    link.href = ADS[index].url;
-    link.setAttribute('aria-label', 'Ver oferta: ' + ADS[index].nome);
-    count.textContent = (index + 1) + ' / ' + ADS.length;
-  }
-  function schedule() {
-    clearInterval(timer);
-    if (!paused && !hovering && !focused && !document.hidden) {
-      timer = setInterval(() => show(1), AD_INTERVAL_MS);
-    }
-  }
-  document.getElementById('ad-prev').addEventListener('click', () => { show(-1); schedule(); });
-  document.getElementById('ad-next').addEventListener('click', () => { show(1); schedule(); });
-  pause.addEventListener('click', () => {
-    paused = !paused;
-    pause.textContent = paused ? 'Retomar' : 'Pausar';
-    pause.setAttribute('aria-pressed', String(paused));
-    schedule();
-  });
-  box.addEventListener('mouseenter', () => { hovering = true; schedule(); });
-  box.addEventListener('mouseleave', () => { hovering = false; schedule(); });
-  box.addEventListener('focusin', () => { focused = true; schedule(); });
-  box.addEventListener('focusout', (event) => {
-    focused = box.contains(event.relatedTarget);
-    schedule();
-  });
-  document.addEventListener('visibilitychange', schedule);
-  show(0);
-  schedule();
+  const ad = ADS[Math.floor(Math.random() * ADS.length)];
+  const strip = document.getElementById('ad-strip');
+  document.getElementById('ad-name').textContent = ad.nome;
+  strip.href = ad.url;
+  strip.setAttribute('aria-label', 'Anúncio Las Indica: ' + ad.nome);
 })();
 
 const SONGS = [
@@ -667,68 +626,92 @@ const SONGS = [
   {"artista": "Biquini Cavadão", "musica": "Saber o Sabor", "comando": "!play Saber o Sabor", "isNew": true}
 ];
 
-
 const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const letraDe = s => {
   const c = norm(s).replace(/^[^a-z0-9]+/, '').charAt(0).toUpperCase();
   return /[A-Z]/.test(c) ? c : '#';
 };
 
+/* nome mais limpo na tela (o comando e a busca continuam com o nome completo) */
+function limpar(t) {
+  return t
+    .replace(/\s*\(?\b(?:19|20)\d{2}\s+Remaster(?:ed)?\)?/i, '')
+    .replace(/\s+Remaster(?:ed)?\s+(?:19|20)\d{2}/i, '')
+    .replace(/\s+Remasterizado em \d{4}/i, '')
+    .replace(/\s+Original Version(?:\s+\d{4})?/i, '')
+    .replace(/\s+Extended Version/i, '')
+    .replace(/\s+Album Version/i, '')
+    .replace(/\s+The Original$/i, '')
+    .replace(/\s+Love Theme from$/i, '')
+    .replace(/\s+Live at Live Aid.*$/i, ' (Live Aid 1985)')
+    .replace(/\s{2,}/g, ' ').trim();
+}
+
+SONGS.forEach(s => { s._exibe = limpar(s.musica) || s.musica; });
+/* se a limpeza deixar dois títulos iguais do mesmo artista, volta ao nome completo */
+(() => {
+  const vistos = {};
+  SONGS.forEach(s => { const k = norm(s.artista + '|' + s._exibe); (vistos[k] = vistos[k] || []).push(s); });
+  Object.values(vistos).forEach(g => { if (g.length > 1) g.forEach(s => { s._exibe = s.musica.trim(); }); });
+})();
 SONGS.forEach(s => {
-  s._busca = norm(s.artista + ' ' + s.musica);
+  s._busca = norm(s.artista + ' ' + s.musica + ' ' + s._exibe);
   s._letra = letraDe(s.artista);
 });
 SONGS.sort((a, b) =>
   a.artista.localeCompare(b.artista, 'pt', {sensitivity: 'base'}) ||
-  a.musica.localeCompare(b.musica, 'pt', {sensitivity: 'base'})
+  a._exibe.localeCompare(b._exibe, 'pt', {sensitivity: 'base'})
 );
 
-let currentLetter = 'ALL';
+let filtro = 'ALL';   // 'ALL', 'NEW' ou uma letra
 let palavras = [];
 
-const searchInput = document.getElementById('search');
-const clearBtn = document.getElementById('clear');
-const listContainer = document.getElementById('list');
-const countContainer = document.getElementById('count');
-const emptyContainer = document.getElementById('empty');
-const filterNote = document.getElementById('filterNote');
-const footerCount = document.getElementById('footer-count');
-const alphabetBar = document.getElementById('alphabetBar');
+const $ = id => document.getElementById(id);
+const searchInput = $('search'), clearBtn = $('clear'), listEl = $('list'),
+      countEl = $('count'), emptyEl = $('empty'), noteEl = $('filterNote'),
+      footerEl = $('footer-count'), chipNew = $('chipNew'), chipAll = $('chipAll'),
+      azToggle = $('azToggle'), azPanel = $('azPanel'), toastEl = $('toast');
+
+const novas = SONGS.filter(s => s.isNew).length;
+chipNew.insertAdjacentHTML('beforeend', '<span class="n">' + novas + '</span>');
 
 const porLetra = {};
-let novas = 0;
-SONGS.forEach(s => {
-  porLetra[s._letra] = (porLetra[s._letra] || 0) + 1;
-  if (s.isNew) novas++;
-});
-alphabetBar.querySelector('[data-letter="NEW"]').insertAdjacentHTML('beforeend', ' <span class="n">' + novas + '</span>');
-
+SONGS.forEach(s => { porLetra[s._letra] = (porLetra[s._letra] || 0) + 1; });
 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').forEach(L => {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'alpha-btn';
-  btn.dataset.letter = L;
-  btn.setAttribute('aria-pressed', 'false');
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'az-btn'; b.dataset.letter = L; b.textContent = L;
   const n = porLetra[L] || 0;
-  btn.innerHTML = L + (n ? ' <span class="n">' + n + '</span>' : '');
-  if (!n) btn.disabled = true;
-  alphabetBar.appendChild(btn);
+  if (n) b.title = n + (n === 1 ? ' música' : ' músicas'); else b.disabled = true;
+  azPanel.appendChild(b);
 });
 
-function setActiveLetter(letter) {
-  currentLetter = letter;
-  alphabetBar.querySelectorAll('.alpha-btn').forEach(b => {
-    const on = b.dataset.letter === letter;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-pressed', String(on));
-  });
+function setFiltro(f) {
+  filtro = f;
+  const ehLetra = f !== 'ALL' && f !== 'NEW';
+  chipNew.classList.toggle('active', f === 'NEW');
+  chipNew.setAttribute('aria-pressed', String(f === 'NEW'));
+  chipAll.classList.toggle('active', f === 'ALL');
+  chipAll.setAttribute('aria-pressed', String(f === 'ALL'));
+  azToggle.classList.toggle('active', ehLetra);
+  azToggle.textContent = (ehLetra ? 'Letra ' + f : 'A–Z') + ' ▾';
+  azPanel.querySelectorAll('.az-btn').forEach(b => b.classList.toggle('active', b.dataset.letter === f));
 }
-
-alphabetBar.addEventListener('click', e => {
-  const btn = e.target.closest('.alpha-btn');
-  if (!btn || btn.disabled) return;
-  setActiveLetter(btn.dataset.letter);
+function escolher(f) {
+  if (searchInput.value) { searchInput.value = ''; palavras = []; clearBtn.classList.remove('show'); }
+  setFiltro(f);
   renderSongs();
+}
+chipNew.addEventListener('click', () => { azPanel.hidden = true; azToggle.setAttribute('aria-expanded', 'false'); escolher('NEW'); });
+chipAll.addEventListener('click', () => { azPanel.hidden = true; azToggle.setAttribute('aria-expanded', 'false'); escolher('ALL'); });
+azToggle.addEventListener('click', () => {
+  azPanel.hidden = !azPanel.hidden;
+  azToggle.setAttribute('aria-expanded', String(!azPanel.hidden));
+});
+azPanel.addEventListener('click', e => {
+  const b = e.target.closest('.az-btn');
+  if (!b || b.disabled) return;
+  azPanel.hidden = true; azToggle.setAttribute('aria-expanded', 'false');
+  escolher(b.dataset.letter);
 });
 
 searchInput.addEventListener('input', () => {
@@ -738,63 +721,74 @@ searchInput.addEventListener('input', () => {
   renderSongs();
 });
 clearBtn.addEventListener('click', () => {
-  searchInput.value = '';
-  clearBtn.classList.remove('show');
-  palavras = [];
-  searchInput.focus();
-  renderSongs();
+  searchInput.value = ''; clearBtn.classList.remove('show'); palavras = [];
+  searchInput.focus(); renderSongs();
 });
 
 function escapar(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
+/* destaca o que foi buscado, sem quebrar acentos nem símbolos */
 function destacar(texto) {
-  let t = escapar(texto);
-  if (!palavras.length) return t;
+  if (!palavras.length) return escapar(texto);
+  const base = norm(texto);
+  if (base.length !== texto.length) return escapar(texto);
+  const marca = new Array(texto.length).fill(false);
   palavras.forEach(p => {
-    if (!p) return;
-    const re = new RegExp('(' + p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
-    t = t.replace(re, '<mark>$1</mark>');
+    let i = base.indexOf(p);
+    while (i !== -1) { for (let k = i; k < i + p.length; k++) marca[k] = true; i = base.indexOf(p, i + 1); }
   });
-  return t;
+  let html = '', dentro = false;
+  for (let i = 0; i < texto.length; i++) {
+    if (marca[i] && !dentro) { html += '<mark>'; dentro = true; }
+    if (!marca[i] && dentro) { html += '</mark>'; dentro = false; }
+    html += escapar(texto[i]);
+  }
+  return html + (dentro ? '</mark>' : '');
 }
 
 function renderSongs() {
   const buscando = palavras.length > 0;
-  const filtered = SONGS.filter(song => {
-    if (buscando) return palavras.every(p => song._busca.includes(p));
-    if (currentLetter === 'NEW') return !!song.isNew;
-    if (currentLetter !== 'ALL') return song._letra === currentLetter;
+  const filtradas = SONGS.filter(s => {
+    if (buscando) return palavras.every(p => s._busca.includes(p));
+    if (filtro === 'NEW') return !!s.isNew;
+    if (filtro !== 'ALL') return s._letra === filtro;
     return true;
   });
 
-  filterNote.textContent = (buscando && currentLetter !== 'ALL')
-    ? 'buscando em todas as músicas (filtro de letra ignorado)'
-    : '';
-
-  countContainer.textContent = 'Exibindo ' + filtered.length + ' de ' + SONGS.length + ' músicas';
-  footerCount.textContent = SONGS.length + ' músicas · copiar e colar no chat';
+  noteEl.textContent = (buscando && filtro !== 'ALL') ? 'buscando em todas as músicas (o filtro foi ignorado)' : '';
+  countEl.textContent = filtradas.length === SONGS.length
+    ? SONGS.length + ' músicas'
+    : filtradas.length + ' de ' + SONGS.length + ' músicas';
+  footerEl.textContent = SONGS.length + ' músicas · toque em Copiar e cole no chat da live';
 
   const frag = document.createDocumentFragment();
-  filtered.forEach(song => {
+  filtradas.forEach(s => {
     const row = document.createElement('div');
     row.className = 'row';
     row.innerHTML =
-      '<div class="artist">' + destacar(song.artista) + '</div>' +
-      '<div class="song"><span>' + destacar(song.musica) + '</span>' +
-        (song.isNew ? '<span class="new-badge">Nova</span>' : '') +
+      '<div class="info">' +
+        '<div class="artist">' + destacar(s.artista) + '</div>' +
+        '<div class="song"><span>' + destacar(s._exibe) + '</span>' +
+          (s.isNew ? '<span class="new-badge">Nova</span>' : '') + '</div>' +
       '</div>' +
-      '<div class="cmd-row">' +
-        '<div class="cmd-text">' + escapar(song.comando) + '</div>' +
-        '<button class="copy-btn" type="button" aria-label="Copiar ' + escapar(song.musica) + '">Copiar</button>' +
-      '</div>';
-    row.querySelector('.copy-btn').addEventListener('click', e => copyCommand(e.currentTarget, song.comando));
+      '<button class="copy-btn" type="button" title="' + escapar(s.comando.trim()) + '" ' +
+        'aria-label="Copiar comando de ' + escapar(s._exibe) + ' (' + escapar(s.artista) + ')">Copiar</button>';
+    row.querySelector('.copy-btn').addEventListener('click', e => copiar(e.currentTarget, s.comando.trim()));
     frag.appendChild(row);
   });
-  listContainer.replaceChildren(frag);
-  emptyContainer.style.display = filtered.length ? 'none' : 'block';
+  listEl.replaceChildren(frag);
+  emptyEl.style.display = filtradas.length ? 'none' : 'block';
 }
 
+let toastTimer;
+function aviso(msg, erro) {
+  toastEl.textContent = msg;
+  toastEl.classList.toggle('err', !!erro);
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), erro ? 3500 : 2200);
+}
 function copiarTexto(texto) {
   if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
   return new Promise((ok, falha) => {
@@ -805,17 +799,20 @@ function copiarTexto(texto) {
     t.remove();
   });
 }
-function copyCommand(button, text) {
-  copiarTexto(text).then(() => {
-    button.textContent = 'Copiado!';
-    button.classList.add('copied');
+function copiar(botao, comando) {
+  copiarTexto(comando).then(() => {
+    botao.textContent = '✓ Copiado';
+    botao.classList.add('copied');
+    aviso('✓ Copiado! Agora cole no chat da live');
   }).catch(() => {
-    button.textContent = 'Copie manual';
+    botao.textContent = 'Copie manual';
+    aviso('Não deu para copiar. Digite: ' + comando, true);
   }).finally(() => {
-    setTimeout(() => { button.textContent = 'Copiar'; button.classList.remove('copied'); }, 1400);
+    setTimeout(() => { botao.textContent = 'Copiar'; botao.classList.remove('copied'); }, 1600);
   });
 }
 
+setFiltro('ALL');
 renderSongs();
 </script>
 </body>
